@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cẩm Nang 100 Tình Huống Tư Tưởng Số</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            army: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#2D6A4F',
+              700: '#1B4332',
+              800: '#143326',
+              900: '#0d2219',
+            },
+            flag: {
+              600: '#DC2626',
+              700: '#B91C1C',
+              800: '#991B1B',
+            },
+            star: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root { --font-scale: 1; }
+    html { font-size: calc(16px * var(--font-scale)); }
+    body { font-family: 'Inter', sans-serif; }
+
+    /* Họa tiết mạch điện số tinh tế cho Hero Banner */
+    .circuit-bg {
+      background-color: #1B4332;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(245, 158, 11, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 70%, rgba(185, 28, 28, 0.18) 0%, transparent 50%),
+        linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+
+    /* Hiệu ứng lật thẻ Flashcard */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    /* Ẩn thanh cuộn cho dải pill ngang */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Chế độ In ấn chuyên dụng cho Áp phích & Phiếu nghiệp vụ */
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        padding: 12px !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- TOAST NOTIFICATION (Thay thế hoàn toàn alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- HEADER & THANH TIỆN ÍCH NHANH -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-2">
+        <!-- Logo & Tên ứng dụng -->
+        <div class="flex items-center gap-2.5 cursor-pointer min-w-0" onclick="switchTab('library')">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-army-700 to-army-600 flex items-center justify-center shadow-md border border-star-500/40 shrink-0">
+            <!-- SVG Chiếc khiên + Ngôi sao vàng -->
+            <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 3L6 8.5V19.5C6 28.2 12 34.8 20 37C28 34.8 34 28.2 34 19.5V8.5L20 3Z" fill="#B91C1C" stroke="#FBBF24" stroke-width="2"/>
+              <path d="M20 11L22.35 16.5L28.3 17.05L23.8 21L25.15 26.85L20 23.8L14.85 26.85L16.2 21L11.7 17.05L17.65 16.5L20 11Z" fill="#FBBF24"/>
+            </svg>
+          </div>
+          <div class="truncate">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-army-700 dark:text-emerald-400 truncate">100 TÌNH HUỐNG TƯ TƯỞNG SỐ</h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Cẩm nang nghiệp vụ Công tác Đảng, công tác chính trị</p>
+          </div>
+        </div>
+
+        <!-- Thanh tiện ích nhanh -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button onclick="openRandomSituation()" title="Bốc thăm tình huống ngẫu nhiên" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-900/30 dark:hover:bg-amber-900/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-700/50 text-xs font-semibold transition">
+            <i data-lucide="dices" class="w-4 h-4"></i>
+            <span class="hidden md:inline">Bốc thăm</span>
+          </button>
+
+          <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-0.5 border border-slate-200 dark:border-slate-700">
+            <button onclick="adjustFontSize(-0.1)" title="Giảm cỡ chữ" class="px-2 py-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700 text-xs font-bold transition">A-</button>
+            <button onclick="adjustFontSize(0.1)" title="Tăng cỡ chữ" class="px-2 py-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700 text-xs font-bold transition">A+</button>
+          </div>
+
+          <button onclick="toggleDarkMode()" id="btn-darkmode" title="Chuyển chế độ Sáng/Tối" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 transition">
+            <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- MENU ĐIỀU HƯỚNG 6 PHÂN KHU -->
+      <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-2 -mx-1 px-1">
+        <button data-tab="library" onclick="switchTab('library')" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <i data-lucide="book-open" class="w-4 h-4"></i> Thư viện 100 TH
+        </button>
+        <button data-tab="screening" onclick="switchTab('screening')" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <i data-lucide="radar" class="w-4 h-4"></i> Sàng lọc nguy cơ
+        </button>
+        <button data-tab="five-an" onclick="switchTab('five-an')" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <i data-lucide="shield-check" class="w-4 h-4"></i> Quy trình 5 Chữ An
+        </button>
+        <button data-tab="poster" onclick="switchTab('poster')" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <i data-lucide="award" class="w-4 h-4"></i> 5 Không - 3 Báo cáo
+        </button>
+        <button data-tab="quiz" onclick="switchTab('quiz')" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <i data-lucide="brain-circuit" class="w-4 h-4"></i> Trắc nghiệm & Thẻ lật
+        </button>
+        <button data-tab="ai" onclick="switchTab('ai')" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <i data-lucide="bot" class="w-4 h-4"></i> Trợ lý AI
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: THƯ VIỆN 100 TÌNH HUỐNG             -->
+    <!-- ========================================== -->
+    <section id="tab-library" class="tab-panel space-y-6">
+      <!-- HERO BANNER -->
+      <div class="circuit-bg rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-army-600/50">
+        <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div class="flex items-start gap-4 max-w-2xl">
+            <div class="hidden sm:flex w-16 h-16 rounded-2xl bg-white/10 backdrop-blur border border-star-400/50 items-center justify-center shrink-0 shadow-lg">
+              <svg viewBox="0 0 48 48" class="w-11 h-11" fill="none">
+                <path d="M24 4L7 10.5V23.5C7 33.8 14.3 41.6 24 44.5C33.7 41.6 41 33.8 41 23.5V10.5L24 4Z" fill="#B91C1C" stroke="#FBBF24" stroke-width="2.5"/>
+                <path d="M24 13.5L26.8 20L33.8 20.65L28.5 25.3L30.1 32.2L24 28.6L17.9 32.2L19.5 25.3L14.2 20.65L21.2 20L24 13.5Z" fill="#FBBF24"/>
+              </svg>
+            </div>
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-flag-700/90 border border-star-400/40 text-[11px] font-bold uppercase tracking-wider text-amber-200 mb-2">
+                <i data-lucide="shield" class="w-3.5 h-3.5"></i> Công cụ số cho Chính trị viên & Chỉ huy cơ sở
+              </span>
+              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-tight">
+                CẨM NANG <span class="text-star-400">100 TÌNH HUỐNG</span> TƯ TƯỞNG SỐ
+              </h2>
+              <p class="text-emerald-100/90 text-sm mt-2 leading-relaxed">
+                Hệ thống hóa toàn diện 10 nhóm trọng điểm, giúp cán bộ cơ sở chủ động giáo dục, dự báo sớm, phòng ngừa từ xa và xử trí hiệu quả mọi tình huống tư tưởng trên không gian mạng.
+              </p>
+            </div>
+          </div>
+
+          <!-- Thống kê nhanh -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 w-full lg:w-auto shrink-0">
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5 border border-white/15">
+              <div class="text-xs text-emerald-200 font-medium">Kho dữ liệu</div>
+              <div class="text-xl sm:text-2xl font-black text-white mt-0.5">100 <span class="text-xs font-normal text-emerald-200">tình huống</span></div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5 border border-white/15">
+              <div class="text-xs text-emerald-200 font-medium">Chuyên đề</div>
+              <div class="text-xl sm:text-2xl font-black text-star-400 mt-0.5">10 <span class="text-xs font-normal text-emerald-200">nhóm lớn</span></div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5 border border-white/15">
+              <div class="text-xs text-emerald-200 font-medium">Đã quán triệt</div>
+              <div class="text-xl sm:text-2xl font-black text-emerald-300 mt-0.5"><span id="stat-mastered">0</span>/100</div>
+              <div class="w-full bg-white/20 h-1.5 rounded-full mt-1.5 overflow-hidden">
+                <div id="stat-progress-bar" class="bg-star-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5 border border-white/15">
+              <div class="text-xs text-emerald-200 font-medium">Đã lưu (Bookmark)</div>
+              <div class="text-xl sm:text-2xl font-black text-amber-300 mt-0.5" id="stat-bookmarked">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- THANH TÌM KIẾM & BỘ LỌC TRẠNG THÁI -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800 space-y-4">
+        <div class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="search-input" type="text" placeholder="Tìm nhanh (có dấu hoặc không dấu): Deepfake, Zalo, App, Tài xỉu, Strava, tự sát, 01-100..."
+              class="w-full pl-11 pr-10 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-army-600 text-sm transition" />
+            <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+              <i data-lucide="x-circle" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <!-- Lọc trạng thái -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button onclick="setStatusFilter('all')" data-status="all" class="status-btn px-3 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition">Tất cả</button>
+            <button onclick="setStatusFilter('urgent')" data-status="urgent" class="status-btn px-3 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span> Cảnh báo đỏ
+            </button>
+            <button onclick="setStatusFilter('bookmarked')" data-status="bookmarked" class="status-btn px-3 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition">Đã lưu</button>
+            <button onclick="setStatusFilter('mastered')" data-status="mastered" class="status-btn px-3 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition">Đã quán triệt</button>
+            <button onclick="setStatusFilter('unmastered')" data-status="unmastered" class="status-btn px-3 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition">Chưa quán triệt</button>
+          </div>
+        </div>
+
+        <!-- Bộ lọc 10 Nhóm chuyên đề -->
+        <div id="group-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- KẾT QUẢ & LƯỚI TÌNH HUỐNG -->
+      <div class="flex items-center justify-between text-xs sm:text-sm text-slate-500 dark:text-slate-400 px-1">
+        <span id="result-count">Hiển thị 100 tình huống</span>
+        <span class="hidden sm:inline">Nhấn vào từng thẻ để xem chi tiết, trình chiếu, đọc giọng nói hoặc gửi Zalo</span>
+      </div>
+
+      <div id="situations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: SÀNG LỌC NGUY CƠ (PHỤ LỤC II)       -->
+    <!-- ========================================== -->
+    <section id="tab-screening" class="tab-panel hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-army-600 dark:text-emerald-400">Phụ lục II - Công cụ tương tác</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold mt-1">Bảng Kiểm Nhận Diện Sớm & Sàng Lọc Nguy Cơ</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Cán bộ tích chọn các dấu hiệu quan sát thấy ở quân nhân để đánh giá mức độ rủi ro theo thời gian thực.</p>
+          </div>
+          <button onclick="resetScreening()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold transition shrink-0">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Đặt lại bảng kiểm
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+          <!-- 4 Nhóm chỉ dấu -->
+          <div id="screening-checklist" class="lg:col-span-2 space-y-4"></div>
+
+          <!-- Bảng đánh giá rủi ro thời gian thực -->
+          <div class="lg:col-span-1">
+            <div id="risk-panel" class="sticky top-32 rounded-2xl p-5 border-2 border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 transition-all space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Đánh giá mức độ</span>
+                <span id="risk-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 shadow-sm">0 dấu hiệu</span>
+              </div>
+              <div id="risk-badge" class="text-xl font-black text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-6 h-6"></i> MỨC XANH: ỔN ĐỊNH
+              </div>
+              <p id="risk-desc" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                Chưa ghi nhận dấu hiệu bất thường. Tiếp tục duy trì tốt công tác giáo dục, quán triệt và nắm bắt tư tưởng thường xuyên.
+              </p>
+
+              <div id="risk-forecasts" class="hidden space-y-2 pt-2 border-t border-slate-200/70 dark:border-slate-700">
+                <div class="text-xs font-bold uppercase text-slate-600 dark:text-slate-300">Dự báo nguy cơ tương ứng:</div>
+                <ul id="risk-forecast-list" class="text-xs space-y-1.5 text-slate-700 dark:text-slate-300 list-disc pl-4"></ul>
+              </div>
+
+              <div id="risk-related" class="hidden space-y-2 pt-2 border-t border-slate-200/70 dark:border-slate-700">
+                <div class="text-xs font-bold uppercase text-slate-600 dark:text-slate-300">Tình huống liên quan cần tra cứu:</div>
+                <div id="risk-related-pills" class="flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <button onclick="switchTab('five-an')" class="w-full py-3 rounded-xl bg-flag-700 hover:bg-flag-800 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition">
+                <i data-lucide="shield-alert" class="w-4 h-4"></i> Kích hoạt Quy trình "5 Chữ An"
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: QUY TRÌNH "5 CHỮ AN" (PHỤ LỤC III)  -->
+    <!-- ========================================== -->
+    <section id="tab-five-an" class="tab-panel hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-flag-700 dark:text-red-400">Phụ lục III - Quy trình xử trí chuẩn</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-1">Quy Trình 5 Bước ("5 Chữ An") Xử Trí Tình Huống Tư Tưởng Số</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Áp dụng tuần tự khi phát hiện quân nhân sập bẫy lừa đảo, tống tiền hoặc vỡ nợ trên không gian mạng.</p>
+        </div>
+
+        <!-- Thanh tiến trình 5 bước (Interactive Stepper) -->
+        <div id="five-an-stepper" class="grid grid-cols-1 md:grid-cols-5 gap-3"></div>
+
+        <!-- Chi tiết từng bước & Checklist -->
+        <div id="five-an-detail" class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-5 border border-slate-200 dark:border-slate-700"></div>
+
+        <!-- Công cụ Tạo phiếu theo dõi / Ghi chép nhanh (Xử lý 100% tại máy) -->
+        <div class="rounded-2xl border-2 border-dashed border-army-600/40 bg-emerald-50/40 dark:bg-emerald-950/20 p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-base text-army-700 dark:text-emerald-400 flex items-center gap-2">
+                <i data-lucide="file-text" class="w-5 h-5"></i> Tạo Phiếu Theo Dõi / Ghi Chép Nhanh Xử Trí Tình Huống
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Bảo mật tuyệt đối: Dữ liệu chỉ xử lý cục bộ trên trình duyệt, không gửi lên mạng. Khuyến nghị dùng mật danh/ký hiệu.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="copyFiveAnReport()" class="px-3.5 py-2 rounded-xl bg-army-700 hover:bg-army-800 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                <i data-lucide="copy" class="w-4 h-4"></i> Sao chép phiếu
+              </button>
+              <button onclick="printFiveAnReport()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                <i data-lucide="printer" class="w-4 h-4"></i> In phiếu
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Mật danh / Ký hiệu quân nhân</label>
+              <input id="report-alias" type="text" placeholder="VD: QN-01 / Tổ 2" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Thời điểm phát hiện</label>
+              <input id="report-time" type="datetime-local" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Tình huống liên quan (số 01-100)</label>
+              <input id="report-sit" type="text" placeholder="VD: TH 41, TH 42, TH 50" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Diễn biến & Biện pháp bổ sung đã triển khai</label>
+            <textarea id="report-notes" rows="3" placeholder="Ghi nhận thái độ tâm lý, mức độ hợp tác, kết quả liên hệ gia đình..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: ÁP PHÍCH 5 KHÔNG - 3 BÁO CÁO        -->
+    <!-- ========================================== -->
+    <section id="tab-poster" class="tab-panel hidden space-y-6">
+      <!-- Thanh công cụ Áp phích -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div>
+          <h2 class="font-extrabold text-lg">Mô Hình "5 Không - 3 Báo Cáo" & Định Hướng Cốt Lõi</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Dùng để in treo tại phòng sinh hoạt chung, nhà xe, khu kỹ thuật hoặc trình chiếu quán triệt.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="openPosterFullscreen()" class="px-4 py-2 rounded-xl bg-army-700 hover:bg-army-800 text-white text-xs font-bold flex items-center gap-1.5 transition">
+            <i data-lucide="maximize-2" class="w-4 h-4"></i> Trình chiếu toàn màn hình
+          </button>
+          <button onclick="printPoster()" class="px-4 py-2 rounded-xl bg-flag-700 hover:bg-flag-800 text-white text-xs font-bold flex items-center gap-1.5 transition">
+            <i data-lucide="printer" class="w-4 h-4"></i> In Áp phích
+          </button>
+        </div>
+      </div>
+
+      <!-- ÁP PHÍCH CỔ ĐỘNG SỐ -->
+      <div id="poster-content" class="rounded-3xl overflow-hidden shadow-xl border-4 border-star-500 bg-[#FDFBF7] dark:bg-slate-900">
+        <!-- Đầu áp phích -->
+        <div class="bg-gradient-to-r from-flag-800 via-flag-700 to-flag-800 text-white p-6 text-center relative">
+          <div class="inline-flex items-center justify-center gap-2 px-4 py-1 rounded-full bg-black/20 text-star-400 text-xs font-bold uppercase tracking-widest mb-2">
+            ★ Phụ lục I - Tranh cổ động tuyên truyền tại doanh trại ★
+          </div>
+          <h3 class="text-2xl sm:text-4xl font-black tracking-tight text-amber-300 drop-shadow">
+            MÔ HÌNH HÀNH ĐỘNG "5 KHÔNG - 3 BÁO CÁO"
+          </h3>
+          <p class="text-sm text-red-100 mt-1.5 font-medium">Xây dựng hệ miễn dịch chính trị - tâm lý - pháp lý vững vàng cho quân nhân trên không gian mạng</p>
+        </div>
+
+        <!-- 2 Cột nội dung -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 p-6">
+          <!-- Cột 5 KHÔNG -->
+          <div class="rounded-2xl bg-red-50/80 dark:bg-red-950/25 border-2 border-flag-700/30 p-5 space-y-4">
+            <div class="flex items-center gap-3 border-b border-red-200 dark:border-red-900/50 pb-3">
+              <div class="w-11 h-11 rounded-xl bg-flag-700 text-white flex items-center justify-center font-black text-xl shadow">5</div>
+              <div>
+                <div class="text-xs font-bold uppercase text-flag-700 dark:text-red-400">Tuyến phòng thủ chủ động</div>
+                <h4 class="text-xl font-black text-slate-900 dark:text-white">"5 KHÔNG"</h4>
+              </div>
+            </div>
+            <ol id="poster-5khong" class="space-y-3 text-sm leading-relaxed"></ol>
+          </div>
+
+          <!-- Cột 3 BÁO CÁO NGAY -->
+          <div class="rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/25 border-2 border-army-700/30 p-5 space-y-4">
+            <div class="flex items-center gap-3 border-b border-emerald-200 dark:border-emerald-900/50 pb-3">
+              <div class="w-11 h-11 rounded-xl bg-army-700 text-star-400 flex items-center justify-center font-black text-xl shadow">3</div>
+              <div>
+                <div class="text-xs font-bold uppercase text-army-700 dark:text-emerald-400">Cơ chế tháo ngòi nổ sớm</div>
+                <h4 class="text-xl font-black text-slate-900 dark:text-white">"3 BÁO CÁO NGAY"</h4>
+              </div>
+            </div>
+            <ol id="poster-3baocao" class="space-y-3 text-sm leading-relaxed"></ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- LỜI NÓI ĐẦU & KẾT LUẬN -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center gap-2 text-army-700 dark:text-emerald-400 font-extrabold text-lg">
+            <i data-lucide="book-marked" class="w-5 h-5"></i> LỜI NÓI ĐẦU
+          </div>
+          <div id="preface-content" class="text-sm text-slate-600 dark:text-slate-300 space-y-3 leading-relaxed text-justify"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex items-center gap-2 text-flag-700 dark:text-red-400 font-extrabold text-lg">
+            <i data-lucide="compass" class="w-5 h-5"></i> KẾT LUẬN - 3 BÀI HỌC KINH NGHIỆM XUYÊN SUỐT
+          </div>
+          <div id="conclusion-content" class="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 5: TRẮC NGHIỆM & THẺ LẬT (QUIZ)        -->
+    <!-- ========================================== -->
+    <section id="tab-quiz" class="tab-panel hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold">Trắc Nghiệm & Ôn Luyện Nhận Thức Số</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Phục vụ kiểm tra nhận thức, ôn luyện nghiệp vụ và sinh hoạt đố vui 15 phút đầu giờ.</p>
+          </div>
+          <div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl shrink-0">
+            <button onclick="switchQuizMode('quiz')" id="mode-btn-quiz" class="px-4 py-2 rounded-lg text-xs font-bold transition">Trắc nghiệm (10 câu)</button>
+            <button onclick="switchQuizMode('flashcard')" id="mode-btn-flashcard" class="px-4 py-2 rounded-lg text-xs font-bold transition">Thẻ lật (Flashcards)</button>
+          </div>
+        </div>
+
+        <!-- KHU VỰC TRẮC NGHIỆM -->
+        <div id="quiz-section" class="space-y-5">
+          <div class="flex flex-wrap items-center gap-3 bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <label class="text-xs font-bold text-slate-600 dark:text-slate-300">Phạm vi câu hỏi:</label>
+            <select id="quiz-group-select" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium flex-1 min-w-[200px]">
+              <option value="all">Ngẫu nhiên toàn bộ 100 tình huống</option>
+            </select>
+            <button onclick="startQuiz()" class="px-5 py-2.5 rounded-xl bg-army-700 hover:bg-army-800 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+              <i data-lucide="play" class="w-4 h-4"></i> Bắt đầu bài kiểm tra
+            </button>
+          </div>
+
+          <div id="quiz-container" class="min-h-[300px]"></div>
+        </div>
+
+        <!-- KHU VỰC THẺ LẬT (FLASHCARDS) -->
+        <div id="flashcard-section" class="hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <select id="fc-group-select" onchange="initFlashcards()" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium">
+              <option value="all">Tất cả 100 tình huống</option>
+            </select>
+            <div class="flex items-center gap-2">
+              <button onclick="shuffleFlashcards()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-xs font-bold flex items-center gap-1.5 transition">
+                <i data-lucide="shuffle" class="w-4 h-4"></i> Trộn ngẫu nhiên
+              </button>
+              <span id="fc-counter" class="text-xs font-bold px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800">1 / 100</span>
+            </div>
+          </div>
+
+          <!-- Thẻ 3D -->
+          <div class="perspective-1000 max-w-2xl mx-auto cursor-pointer" onclick="flipCard()">
+            <div id="flashcard-inner" class="transform-style-3d relative w-full min-h-[340px]">
+              <!-- Mặt trước -->
+              <div class="backface-hidden absolute inset-0 rounded-3xl bg-gradient-to-br from-army-700 to-army-900 text-white p-6 sm:p-8 shadow-xl border-2 border-star-500/40 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span id="fc-badge" class="px-3 py-1 rounded-full bg-white/15 text-star-400 text-xs font-bold">Tình huống 01</span>
+                    <span class="text-xs text-emerald-200 flex items-center gap-1"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Nhấn để lật xem đáp án</span>
+                  </div>
+                  <h3 id="fc-front-title" class="text-lg sm:text-xl font-extrabold mt-4 leading-snug"></h3>
+                  <div class="mt-4 p-4 rounded-2xl bg-black/20 border border-white/10">
+                    <div class="text-xs uppercase font-bold text-amber-300 mb-1">Biểu hiện và tâm lý:</div>
+                    <p id="fc-front-desc" class="text-sm text-emerald-50 leading-relaxed"></p>
+                  </div>
+                </div>
+                <div class="text-center text-xs text-emerald-200/80 pt-3">Mặt trước • Câu hỏi tình huống</div>
+              </div>
+
+              <!-- Mặt sau -->
+              <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-white dark:bg-slate-800 p-6 sm:p-8 shadow-xl border-2 border-army-600 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-army-700 dark:text-emerald-300 text-xs font-bold">Dự báo & Xử trí chuẩn</span>
+                    <span class="text-xs text-slate-400 flex items-center gap-1"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Nhấn để lật lại</span>
+                  </div>
+                  <p id="fc-back-solution" class="text-sm sm:text-base text-slate-700 dark:text-slate-200 mt-5 leading-relaxed"></p>
+                </div>
+                <div class="text-center text-xs text-slate-400 pt-3">Mặt sau • Phương pháp xử trí của Chính trị viên</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-3 pt-2">
+            <button onclick="prevFlashcard()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-bold text-sm flex items-center gap-1.5 transition">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i> Thẻ trước
+            </button>
+            <button onclick="nextFlashcard()" class="px-5 py-2.5 rounded-xl bg-army-700 hover:bg-army-800 text-white font-bold text-sm flex items-center gap-1.5 transition">
+              Thẻ tiếp theo <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 6: TRỢ LÝ AI TƯ TƯỞNG SỐ               -->
+    <!-- ========================================== -->
+    <section id="tab-ai" class="tab-panel hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col h-[75vh] min-h-[520px]">
+        <!-- Header AI -->
+        <div class="p-4 sm:p-5 bg-gradient-to-r from-army-700 to-army-800 text-white flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center border border-star-400/40">
+              <i data-lucide="bot" class="w-6 h-6 text-star-400"></i>
+            </div>
+            <div>
+              <h2 class="font-extrabold text-base sm:text-lg">Trợ Lý AI Tư Tưởng Số</h2>
+              <p class="text-xs text-emerald-200">Hỗ trợ nghiệp vụ Công tác Đảng, công tác chính trị dựa trên Cẩm nang 100 tình huống</p>
+            </div>
+          </div>
+          <button onclick="clearAIChat()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition">Làm mới</button>
+        </div>
+
+        <!-- Cảnh báo bảo mật (Tuân thủ Tình huống 14) -->
+        <div class="bg-amber-50 dark:bg-amber-950/40 border-b border-amber-200 dark:border-amber-800/60 px-4 py-2.5 flex items-start gap-2 text-xs text-amber-800 dark:text-amber-200">
+          <i data-lucide="shield-alert" class="w-4 h-4 shrink-0 mt-0.5 text-amber-600"></i>
+          <span><strong>Lưu ý bảo mật (Tình huống 14):</strong> Tuyệt đối KHÔNG nhập thông tin mật quân sự, phiên hiệu đơn vị, quân số thực lực hoặc họ tên thật của quân nhân khi trò chuyện với AI. Hãy luôn ẩn danh hóa dữ liệu!</span>
+        </div>
+
+        <!-- Khung tin nhắn -->
+        <div id="ai-messages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-slate-50/50 dark:bg-slate-950/50">
+          <div class="flex gap-3 max-w-3xl">
+            <div class="w-8 h-8 rounded-full bg-army-700 text-star-400 flex items-center justify-center shrink-0 mt-1">
+              <i data-lucide="bot" class="w-4 h-4"></i>
+            </div>
+            <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl rounded-tl-none border border-slate-200 dark:border-slate-700 shadow-sm text-sm leading-relaxed">
+              Xin chào đồng chí! Tôi là <strong>Trợ lý AI Tư tưởng số</strong>. Tôi đã nắm vững toàn bộ 100 tình huống tư tưởng số, mô hình <strong>"5 Không - 3 Báo cáo"</strong> và quy trình <strong>"5 Chữ An"</strong>. Đồng chí cần hỗ trợ soạn bài tuyên truyền, thiết kế kịch bản sinh hoạt hay tư vấn xử trí tình huống nào?
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Prompts -->
+        <div class="px-4 py-2.5 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button onclick="sendQuickPrompt('Soạn bài tuyên truyền 5 phút gửi nhóm Zalo trước ngày nhận lương')" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-emerald-900/30 text-xs font-medium text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition">
+            📢 Bài Zalo trước ngày nhận lương
+          </button>
+          <button onclick="sendQuickPrompt('Tư vấn cách nói chuyện với chiến sĩ vừa lỡ vay 3 App tín dụng đen')" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-emerald-900/30 text-xs font-medium text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition">
+            💬 Nói chuyện chiến sĩ vay 3 App
+          </button>
+          <button onclick="sendQuickPrompt('Thiết kế kịch bản sinh hoạt ngày thứ Năm về bảo mật thông tin (Nhóm II)')" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-emerald-900/30 text-xs font-medium text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition">
+            📋 Kịch bản sinh hoạt Nhóm II
+          </button>
+          <button onclick="sendQuickPrompt('Xử lý tình huống chiến sĩ bị đe dọa tung video nhạy cảm (Sextortion)')" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-emerald-50 dark:bg-slate-800 dark:hover:bg-emerald-900/30 text-xs font-medium text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition">
+            🚨 Xử lý bẫy tống tiền Sextortion
+          </button>
+        </div>
+
+        <!-- Ô nhập liệu -->
+        <form onsubmit="handleAISubmit(event)" class="p-3 sm:p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex gap-2">
+          <input id="ai-input" type="text" placeholder="Nhập câu hỏi hoặc tình huống cần tư vấn (đã ẩn danh)..." class="flex-1 px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-army-600 text-sm" />
+          <button type="submit" id="ai-send-btn" class="px-5 py-3 rounded-xl bg-army-700 hover:bg-army-800 text-white font-bold text-sm flex items-center gap-1.5 transition shrink-0">
+            <i data-lucide="send" class="w-4 h-4"></i> <span class="hidden sm:inline">Gửi</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL CHI TIẾT TÌNH HUỐNG -->
+  <div id="situation-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="p-5 bg-gradient-to-r from-army-700 to-army-800 text-white flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="modal-num" class="px-2.5 py-0.5 rounded-lg bg-star-500 text-slate-950 font-black text-xs">TÌNH HUỐNG 01</span>
+            <span id="modal-group" class="text-xs text-emerald-200 font-medium"></span>
+          </div>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-extrabold leading-snug"></h3>
+        </div>
+        <button onclick="closeModal()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Thanh công cụ nhanh trong Modal -->
+      <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 flex flex-wrap items-center gap-2">
+        <button onclick="toggleSpeech()" id="btn-tts" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-army-600 text-xs font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="volume-2" class="w-4 h-4 text-army-600"></i> <span>Đọc giọng nói</span>
+        </button>
+        <button onclick="copyForZalo()" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-xs font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="share-2" class="w-4 h-4"></i> Chép gửi Zalo
+        </button>
+        <button onclick="openSlideMode()" class="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 text-xs font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="presentation" class="w-4 h-4"></i> Trình chiếu (Slide)
+        </button>
+        <button onclick="toggleBookmarkCurrent()" id="btn-modal-bookmark" class="px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="bookmark" class="w-4 h-4"></i> <span>Lưu</span>
+        </button>
+        <button onclick="toggleMasteredCurrent()" id="btn-modal-mastered" class="px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="check-circle" class="w-4 h-4"></i> <span>Đã quán triệt</span>
+        </button>
+      </div>
+
+      <!-- Nội dung chi tiết -->
+      <div class="p-5 overflow-y-auto space-y-4 flex-1">
+        <div class="rounded-2xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800/50 p-4">
+          <div class="flex items-center gap-2 text-amber-800 dark:text-amber-300 font-bold text-sm mb-1.5">
+            <i data-lucide="eye" class="w-4 h-4"></i> Biểu hiện và tâm lý
+          </div>
+          <p id="modal-behavior" class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+        </div>
+
+        <div class="rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800/50 p-4">
+          <div class="flex items-center gap-2 text-army-700 dark:text-emerald-300 font-bold text-sm mb-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4"></i> Dự báo và xử trí
+          </div>
+          <p id="modal-solution" class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+        </div>
+
+        <!-- Ghi chú thực tế của cán bộ -->
+        <div class="space-y-1.5 pt-2">
+          <label class="text-xs font-bold text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
+            <i data-lucide="pencil-line" class="w-3.5 h-3.5"></i> Ghi chú thực tế của cán bộ (tự động lưu tại máy)
+          </label>
+          <textarea id="modal-note" rows="2" oninput="saveNoteCurrent()" placeholder="Nhập kinh nghiệm xử lý thực tế tại đơn vị hoặc lưu ý cần quán triệt thêm..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-army-600"></textarea>
+        </div>
+      </div>
+
+      <!-- Footer Modal -->
+      <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+        <button onclick="askAIAboutCurrent()" class="px-4 py-2 rounded-xl bg-army-700 hover:bg-army-800 text-white text-xs font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="bot" class="w-4 h-4"></i> Hỏi Trợ lý AI về tình huống này
+        </button>
+        <div class="flex items-center gap-1.5">
+          <button onclick="navigateModal(-1)" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 text-xs font-bold transition">← Trước</button>
+          <button onclick="navigateModal(1)" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 text-xs font-bold transition">Sau →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHẾ ĐỘ TRÌNH CHIẾU TOÀN MÀN HÌNH (SLIDE MODE) -->
+  <div id="slide-overlay" class="fixed inset-0 z-[60] hidden bg-slate-950 text-white flex flex-col justify-between p-6 sm:p-12">
+    <div class="flex items-center justify-between border-b border-white/15 pb-4">
+      <div class="flex items-center gap-3">
+        <span id="slide-num" class="px-4 py-1.5 rounded-xl bg-star-500 text-slate-950 font-black text-base sm:text-lg">TÌNH HUỐNG 01</span>
+        <span id="slide-group" class="text-sm sm:text-base text-emerald-300 font-semibold hidden sm:inline"></span>
+      </div>
+      <button onclick="closeSlideMode()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold flex items-center gap-2 transition">
+        <i data-lucide="x" class="w-5 h-5"></i> Thoát trình chiếu (ESC)
+      </button>
+    </div>
+
+    <div class="my-auto max-w-6xl mx-auto w-full space-y-6 py-6 overflow-y-auto">
+      <h2 id="slide-title" class="text-2xl sm:text-4xl lg:text-5xl font-black text-amber-300 leading-tight"></h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="rounded-3xl bg-white/10 border border-amber-400/30 p-6 sm:p-8">
+          <div class="text-amber-300 font-bold text-base sm:text-lg uppercase tracking-wider mb-3">1. Biểu hiện và tâm lý</div>
+          <p id="slide-behavior" class="text-lg sm:text-2xl text-slate-100 leading-relaxed"></p>
+        </div>
+        <div class="rounded-3xl bg-emerald-900/40 border border-emerald-400/30 p-6 sm:p-8">
+          <div class="text-emerald-300 font-bold text-base sm:text-lg uppercase tracking-wider mb-3">2. Dự báo và xử trí</div>
+          <p id="slide-solution" class="text-lg sm:text-2xl text-white leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-white/15 pt-4">
+      <button onclick="navigateSlide(-1)" class="px-6 py-3 rounded-2xl bg-white/10 hover:bg-white/20 font-bold text-base flex items-center gap-2 transition">
+        ← Tình huống trước
+      </button>
+      <span class="text-xs sm:text-sm text-slate-400 hidden sm:inline">Dùng phím mũi tên ◀ ▶ để chuyển slide</span>
+      <button onclick="navigateSlide(1)" class="px-6 py-3 rounded-2xl bg-star-500 hover:bg-star-400 text-slate-950 font-black text-base flex items-center gap-2 transition">
+        Tình huống sau →
+      </button>
+    </div>
+  </div>
+
+  <!-- KHU VỰC IN ẤN ẨN -->
+  <div id="print-area" class="hidden"></div>
+
+  <!-- FOOTER -->
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-5 mt-8 no-print">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+      <p class="font-bold text-army-700 dark:text-emerald-400">CẨM NANG 100 TÌNH HUỐNG TƯ TƯỞNG SỐ</p>
+      <p class="mt-1">Công cụ tra cứu thực hành toàn diện dành cho Chính trị viên và chỉ huy đơn vị cơ sở trong thời kỳ chuyển đổi số.</p>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- CƠ SỞ DỮ LIỆU ĐẦY ĐỦ 100% & LOGIC ỨNG DỤNG -->
+  <!-- ========================================== -->
+  <script>
+    // 1. LỜI NÓI ĐẦU & KẾT LUẬN
+    const PREFACE_PARAGRAPHS = [
+      'Trong bối cảnh chuyển đổi số diễn ra sâu rộng, không gian mạng đã trở thành một bộ phận không tách rời trong đời sống xã hội và tác động trực tiếp, hàng ngày, hàng giờ đến tâm tư, tình cảm, nhận thức của cán bộ, chiến sĩ trong Quân đội. Bên cạnh những giá trị tích cực phục vụ học tập, công tác và gắn kết hậu phương, môi trường mạng cũng tiềm ẩn vô vàn cạm bẫy phức tạp: từ âm mưu "diễn biến hòa bình", thông tin xấu độc, nguy cơ lộ lọt bí mật quân sự qua nguồn mở, cho đến các tệ nạn cờ bạc trực tuyến, tín dụng đen qua ứng dụng (App), lừa đảo công nghệ cao và khủng hoảng tâm lý số.',
+      'Thực tiễn công tác quản lý bộ đội ở đơn vị cơ sở cho thấy, phần lớn các vụ việc vi phạm kỷ luật nghiêm trọng liên quan đến không gian mạng đều khởi phát từ những biểu hiện rất nhỏ: một thao tác bấm "Thích" thiếu kiểm chứng, một bức ảnh chụp vội trong khu kỹ thuật, một ván game đổi thưởng trong giờ nghỉ, hay tâm lý sợ hãi giấu giếm khoản nợ vài triệu đồng dẫn đến "vay đảo nợ" dây chuyền. Nếu người Chính trị viên và đội ngũ cán bộ các cấp nhận diện đúng bản chất, nắm chắc biểu hiện tâm lý và có phương pháp dự báo, ngăn chặn ngay từ khi sự việc mới chớm phát sinh, đơn vị sẽ giữ vững được sự ổn định, bảo vệ trọn vẹn sinh mệnh chính trị của quân nhân và hạnh phúc của gia đình hậu phương.',
+      'Cuốn sách "Cẩm nang 100 tình huống tư tưởng số" được biên soạn nhằm cung cấp cho Chính trị viên, chỉ huy đơn vị cơ sở một bộ công cụ tra cứu thực hành toàn diện, sát thực tế. Cuốn cẩm nang cấu trúc thành 10 Nhóm trọng điểm tương ứng với 100 tình huống cụ thể, kết hợp cùng hệ thống phụ lục nghiệp vụ (Mô hình "5 Không - 3 Báo cáo", Bảng chỉ dấu nhận diện sớm, Quy trình xử trí "5 Chữ An"), giúp cán bộ cơ sở chủ động làm tốt công tác giáo dục, quán triệt, dự báo và xử lý hiệu quả mọi tình huống tư tưởng nảy sinh trong thời kỳ số.'
+    ];
+
+    const CONCLUSION_LESSONS = [
+      { title: '1. Phòng ngừa từ sớm, từ xa luôn hiệu quả gấp trăm lần xử lý hậu quả', text: 'Một lời nhắc nhở đúng thời điểm trước ngày bộ đội nhận lương, trước giờ nghỉ cuối tuần hoặc trước khi xuất xe đi công tác độc lập có thể ngăn chặn trọn vẹn một vụ vỡ nợ cờ bạc hay một sự cố lộ lọt bí mật quân sự.' },
+      { title: '2. Lấy sự chân thành, bao dung để phá vỡ sự cô lập của tội phạm mạng', text: 'Mọi cái bẫy trên không gian mạng (từ tín dụng đen qua App đến tống tiền nhạy cảm) đều dựa vào nỗi sợ bị kỷ luật của quân nhân để khống chế. Khi Chính trị viên xây dựng được niềm tin để bộ đội dám nói thật, dám báo cáo ngay từ khi vấp ngã còn nhỏ, mọi kịch bản thao túng của kẻ xấu đều bị vô hiệu hóa hoàn toàn.' },
+      { title: '3. Kết hợp chặt chẽ giữa "Đơn vị - Gia đình - Không gian mạng"', text: 'Sợi dây liên lạc hai chiều thường xuyên giữa Chính trị viên đại đội với bố mẹ, vợ của quân nhân ở hậu phương chính là "lưới bảo hiểm" vững chắc nhất để kiểm chứng thông tin và bảo vệ người lính trước mọi biến động.' }
+    ];
+
+    // 2. PHỤ LỤC I: MÔ HÌNH 5 KHÔNG - 3 BÁO CÁO
+    const MODEL_5_KHONG = [
+      'KHÔNG quay phim, chụp ảnh, định vị, đăng tải thông tin, văn bản, trang bị quân sự lên mạng.',
+      'KHÔNG tham gia cờ bạc trực tuyến, game đổi thưởng, đầu tư tài chính ảo và vay tiền qua App dưới mọi hình thức.',
+      'KHÔNG cho thuê, mượn, bán tài khoản ngân hàng, SIM điện thoại hoặc nhấp vào đường link lạ, cài phần mềm không rõ nguồn gốc.',
+      'KHÔNG bình luận khiếm nhã, chia sẻ thông tin chưa kiểm chứng, mặc quân phục tạo nội dung phản cảm.',
+      'KHÔNG kết bạn, tâm sự sâu hoặc chuyển tiền cho người lạ trên không gian mạng khi chưa xác minh thực tế.'
+    ];
+
+    const MODEL_3_BAOCAO = [
+      'BÁO CÁO NGAY cho chỉ huy khi nhận được cuộc gọi, tin nhắn đe dọa, tống tiền, giả danh cơ quan chức năng hoặc phát hiện mình bị lừa đảo (Nguyên tắc giờ vàng phá vỡ sự cô lập).',
+      'BÁO CÁO NGAY khi lỡ vướng vào nợ nần trên mạng (dù số tiền còn nhỏ từ 2–5 triệu đồng) để đơn vị và gia đình phối hợp cắt đứt gốc rễ, tuyệt đối không tự vay chỗ khác để "đảo nợ".',
+      'BÁO CÁO NGAY khi phát hiện đồng đội có biểu hiện bất thường về tài chính, tâm lý hoặc tham gia các trò chơi ăn tiền trên mạng (Báo cáo sớm để cứu đồng đội, không phải là chỉ điểm).'
+    ];
+
+    // 3. PHỤ LỤC II: BẢNG DẤU HIỆU NHẬN DIỆN SỚM
+    const SCREENING_GROUPS = [
+      {
+        id: 's1',
+        name: 'Nhóm 1: Tâm lý & Tác phong sinh hoạt',
+        forecast: 'Đang thức đêm cày game, canh kèo cá độ/tài xỉu; hoặc đang bị chủ nợ App tín dụng đen, kẻ tống tiền gọi điện uy hiếp liên tục.',
+        related: [32, 35, 40, 43, 50, 61, 65],
+        items: [
+          { id: 's1_1', weight: 2, text: 'Thường xuyên thức khuya lén dùng điện thoại trong màn; sắc mặt mệt mỏi, ngáp vặt, uể oải trong giờ học tập, huấn luyện, canh gác.' },
+          { id: 's1_2', weight: 3, text: 'Hay giật mình khi có chuông điện thoại; lánh ra góc khuất nhà xe, nhà vệ sinh nghe điện thoại với thái độ căng thẳng, nói nhỏ.' },
+          { id: 's1_3', weight: 3, text: 'Dễ cáu gắt vô cớ, trầm ngâm, bỏ ăn cơm hoặc tách khỏi tập thể.' }
+        ]
+      },
+      {
+        id: 's2',
+        name: 'Nhóm 2: Tài chính & Quan hệ đồng đội',
+        forecast: 'Đã rơi vào vòng xoáy "vay đảo nợ" qua App tín dụng đen hoặc vừa thua sạch lương vào cờ bạc mạng, đang thanh lý tư trang để trả lãi.',
+        related: [35, 41, 42, 45, 47, 48, 49, 50],
+        items: [
+          { id: 's2_1', weight: 3, text: 'Hỏi vay tiền nhiều đồng đội (mỗi người 500.000đ – 2.000.000đ) với cùng một lý do ("vợ ốm", "gia đình có việc gấp").' },
+          { id: 's2_2', weight: 4, text: 'Lương, phụ cấp vừa nhận đã hết ngay; đột ngột không thấy dùng điện thoại chính, đồng hồ, xe máy (nói dối là gửi đi sửa/gửi về quê).' },
+          { id: 's2_3', weight: 4, text: 'Đồng đội trong đơn vị nhận được cuộc gọi lạ hỏi xác minh nhân thân.' }
+        ]
+      },
+      {
+        id: 's3',
+        name: 'Nhóm 3: Thiết bị & Tài khoản mạng xã hội',
+        forecast: 'Đang che giấu hoạt động đánh bạc trực tuyến, đầu tư BO/tiền ảo hoặc đang trốn sự truy tìm của chủ nợ trên mạng.',
+        related: [39, 41, 43, 44, 98, 99],
+        items: [
+          { id: 's3_1', weight: 3, text: 'Đột ngột khóa (hoặc xóa) Facebook, Zalo chính thức, tắt tính năng bình luận công khai để tránh bị chủ nợ bêu riếu trên tường.' },
+          { id: 's3_2', weight: 3, text: 'Màn hình xuất hiện thông báo từ App lạ (biểu tượng túi tiền, xúc xắc, nến xanh đỏ), cài VPN đổi IP hoặc ứng dụng máy tính ẩn (Vault).' }
+        ]
+      },
+      {
+        id: 's4',
+        name: 'Nhóm 4: Khi làm nhiệm vụ cơ động / độc lập',
+        forecast: 'Nguy cơ rất cao lộ lọt bí mật hành trình quân sự, mất an toàn giao thông và lây lan tệ nạn cờ bạc mạng theo kíp xe.',
+        related: [11, 15, 20, 31, 34],
+        items: [
+          { id: 's4_1', weight: 2, text: 'Lái xe, thợ kỹ thuật trong lúc chờ bốc xếp hàng hoặc nghỉ chặng thường tụ tập chụm đầu vào màn hình điện thoại, hô hào thắng thua.' },
+          { id: 's4_2', weight: 3, text: 'Tự ý gắn giá đỡ điện thoại trên cabin hướng ra phía trước hoặc lắp camera hành trình có khe cắm SIM 4G.' }
+        ]
+      }
+    ];
+
+    // 4. PHỤ LỤC III: QUY TRÌNH 5 CHỮ AN
+    const FIVE_AN_STEPS = [
+      {
+        step: 1,
+        code: 'AN TOÀN',
+        subtitle: 'Bảo vệ tính mạng & giữ thể diện',
+        color: 'bg-flag-700',
+        tasks: [
+          'Tách quân nhân khỏi đám đông về phòng làm việc riêng của Chính trị viên, tuyệt đối không quát tháo, thu giật điện thoại thô bạo trước mặt tập thể.',
+          'Lập tức rút khỏi danh sách gác có vũ khí, đình chỉ lái xe/vận hành máy móc.',
+          'Cử cán bộ kèm Tổ 3 người giám sát an toàn 24/24 giờ (kể cả ban đêm, nhà vệ sinh).'
+        ]
+      },
+      {
+        step: 2,
+        code: 'AN TÂM',
+        subtitle: 'Mở lối thoát để bộ đội nói thật',
+        color: 'bg-amber-600',
+        tasks: [
+          'Động viên bằng thái độ bao dung: "Còn người là còn tất cả, cấp ủy và chỉ huy gọi đồng chí lên là để bảo vệ và cùng gia đình tháo gỡ".',
+          'Yêu cầu điều kiện tiên quyết: quân nhân phải khai báo trung thực 100% mọi khoản nợ, không giấu lại bất kỳ App nào.'
+        ]
+      },
+      {
+        step: 3,
+        code: 'AN NINH',
+        subtitle: 'Khoanh vùng kỹ thuật & bằng chứng',
+        color: 'bg-blue-700',
+        tasks: [
+          'Hướng dẫn quân nhân chụp màn hình toàn bộ sao kê giao dịch, tin nhắn đe dọa, danh sách các App đã cài đặt để lập hồ sơ.',
+          'Vào Cài đặt điện thoại thu hồi quyền truy cập Danh bạ/Thư viện ảnh của các App lạ.',
+          'Khóa chiều chuyển tiền đi hoặc tạm giữ thiết bị để cắt đứt hành vi "vay đảo nợ".'
+        ]
+      },
+      {
+        step: 4,
+        code: 'AN DÂN',
+        subtitle: 'Phối hợp chặt chẽ với hậu phương',
+        color: 'bg-army-700',
+        tasks: [
+          'Chính trị viên trực tiếp gọi điện cho người có uy tín và bình tĩnh nhất trong gia đình (bố, mẹ hoặc vợ) để thông báo đúng bản chất sự việc.',
+          'Thống nhất phương án xử lý nợ gốc hợp pháp.',
+          'Hướng dẫn gia đình cách chặn các cuộc gọi khủng bố, vu khống của tội phạm mạng.'
+        ]
+      },
+      {
+        step: 5,
+        code: 'AN ĐỊNH',
+        subtitle: 'Giáo dục chung & hậu kiểm',
+        color: 'bg-indigo-700',
+        tasks: [
+          'Tổ chức sinh hoạt đơn vị để thông báo bài học kinh nghiệm (bảo mật danh tính nếu quân nhân tự giác báo cáo sớm) nhằm làm "vắc-xin" cảnh tỉnh toàn đại đội.',
+          'Duy trì kiểm tra tài chính và kèm cặp tư tưởng quân nhân đó trong 3 – 6 tháng tiếp theo để phòng ngừa tái phạm.'
+        ]
+      }
+    ];
+
+    // 5. DANH SÁCH 10 NHÓM CHUYÊN ĐỀ
+    const GROUPS = [
+      { id: 1, roman: 'I', short: 'Bản lĩnh chính trị', title: 'Nhóm I: Bản lĩnh chính trị trước thông tin xấu độc và "diễn biến hòa bình" số' },
+      { id: 2, roman: 'II', short: 'Bảo mật thông tin', title: 'Nhóm II: Ý thức bảo mật thông tin, trang bị và hành trình cơ động' },
+      { id: 3, roman: 'III', short: 'Văn hóa ứng xử', title: 'Nhóm III: Văn hóa ứng xử, phát ngôn và hình ảnh quân nhân trên mạng' },
+      { id: 4, roman: 'IV', short: 'Cờ bạc & Game', title: 'Nhóm IV: Cạm bẫy cờ bạc trực tuyến, cá độ và game đổi thưởng' },
+      { id: 5, roman: 'V', short: 'Tín dụng đen & Nợ', title: 'Nhóm V: Tín dụng đen qua App, đầu tư ảo và khủng hoảng nợ nần' },
+      { id: 6, roman: 'VI', short: 'Lừa đảo CNC', title: 'Nhóm VI: Lừa đảo công nghệ cao nhắm vào quân nhân' },
+      { id: 7, roman: 'VII', short: 'Tình cảm & Hậu phương', title: 'Nhóm VII: Tình cảm, hôn nhân, hậu phương và bẫy tống tiền nhạy cảm' },
+      { id: 8, roman: 'VIII', short: 'Đoàn kết nội bộ', title: 'Nhóm VIII: Quan hệ đồng đội, cấp trên - cấp dưới và đoàn kết nội bộ số' },
+      { id: 9, roman: 'IX', short: 'TMĐT & Pháp luật', title: 'Nhóm IX: Thương mại điện tử, mua sắm online và vi phạm pháp luật số' },
+      { id: 10, roman: 'X', short: 'Sức khỏe tinh thần', title: 'Nhóm X: Sức khỏe tinh thần số và kỹ năng quản lý của cấp ủy, chỉ huy' }
+    ];
+
+    // Danh sách các tình huống Cảnh báo đỏ khẩn cấp
+    const URGENT_IDS = [11, 13, 14, 17, 35, 40, 41, 42, 43, 46, 48, 49, 50, 51, 52, 55, 61, 63, 65, 81, 82, 88, 100];
+
+    // 6. CƠ SỞ DỮ LIỆU ĐẦY ĐỦ 100 TÌNH HUỐNG TƯ TƯỞNG SỐ
+    const SITUATIONS = [
+      // NHÓM I (01-10)
+      { id: 1, group: 1, title: 'Quân nhân bấm "Thích" (Like), "Thả tim" vào các video cắt ghép xuyên tạc lịch sử, nói xấu lãnh đạo', behavior: 'Do thói quen lướt mạng vô thức và thao tác bấm "Thích" theo phản xạ khi thấy các video giật gân trên TikTok, Facebook Reels mà không đọc kỹ nguồn phát tán (thường là các trang phản động núp bóng trang tin tức dân sự).', solution: 'Kiểm tra định kỳ lịch sử hoạt động (Nhật ký hoạt động) trên tài khoản mạng xã hội của bộ đội; gặp gỡ phân tích rõ cơ chế thuật toán mạng xã hội sẽ gắn tên và ảnh quân nhân vào bài viết phản động để quảng bá cho bạn bè; yêu cầu gỡ tương tác, chặn trang và chấn chỉnh thói quen đọc tin.' },
+      { id: 2, group: 1, title: 'Chia sẻ (Share) tin giả (Fake News) về chế độ tiền lương, phụ cấp, chính sách hậu phương Quân đội', behavior: 'Quân nhân nghe tin đồn hoặc thấy các bài viết giả mạo văn bản về tăng lương, trợ cấp xuất ngũ, nhà ở xã hội liền chia sẻ về trang cá nhân hoặc gửi vào nhóm Zalo gia đình, đồng ngũ, gây tâm lý hoang mang, trông chờ hoặc hụt hẫng.', solution: 'Chính trị viên chủ động nắm bắt các thời điểm nhạy cảm về chính sách để thông báo văn bản chính thống trước; yêu cầu quân nhân gỡ bài chia sẻ sai sự thật, hướng dẫn cách nhận diện cổng thông tin chính thống của Bộ Quốc phòng và Chính phủ.' },
+      { id: 3, group: 1, title: 'Bị dẫn dắt bởi công nghệ AI Deepfake giả mạo phát ngôn của lãnh đạo Đảng, Nhà nước, Quân đội', behavior: 'Quân nhân xem được các đoạn video dùng trí tuệ nhân tạo (AI) ghép mặt và nhại giọng rất giống các đồng chí lãnh đạo cấp cao đang phát biểu những nội dung sai trái, dẫn đến bán tín bán nghi, bàn tán xôn xao trong giờ nghỉ.', solution: 'Tổ chức sinh hoạt thông báo chính trị - thời sự kết hợp trình chiếu trực quan cách nhận diện video Deepfake (khẩu hình thiếu tự nhiên, âm thanh đều đều, nguồn phát từ tài khoản nước ngoài); quán triệt nguyên tắc không tin vào các đoạn cắt ngắn không rõ nguồn gốc.' },
+      { id: 4, group: 1, title: 'Sa vào "buồng vang thông tin" (Echo Chamber) tiêu cực trên mạng xã hội', behavior: 'Quân nhân hay tìm đọc các vụ án tiêu cực, tham nhũng, tai nạn; thuật toán mạng xã hội liên tục đẩy thêm hàng loạt nội dung u ám tương tự khiến quân nhân nảy sinh tâm lý bi quan, hoài nghi xã hội, cho rằng "đâu cũng thấy tiêu cực".', solution: 'Phát hiện qua các phát ngôn bi quan trong sinh hoạt hàng ngày; hướng dẫn bộ đội cách xóa lịch sử tìm kiếm, bấm "Không quan tâm" các kênh rác và yêu cầu theo dõi các trang thông tin chính thống của đơn vị, Quân đội để cân bằng luồng thông tin.' },
+      { id: 5, group: 1, title: 'Tham gia các hội nhóm "Yêu lịch sử quân sự", "Diễn đàn vũ khí" do đối tượng xấu lập ra để cài cắm tư tưởng', behavior: 'Quân nhân có sở thích tìm hiểu vũ khí, trang bị, chiến thuật nên tham gia các nhóm mở trên Facebook, Telegram. Các nhóm này ban đầu đăng bài kiến thức quân sự hấp dẫn, sau đó lồng ghép luận điệu hạ thấp vũ khí trang bị, nghệ thuật quân sự Việt Nam và đề cao phương Tây.', solution: 'Rà soát danh sách các nhóm (Group) bộ đội đang tham gia; định hướng tư tưởng về âm mưu "tự diễn biến" tinh vi qua sở thích cá nhân; yêu cầu rời khỏi các hội nhóm có quản trị viên ở nước ngoài hoặc có nội dung lệch lạc.' },
+      { id: 6, group: 1, title: 'Bình luận so bì chế độ đãi ngộ của Quân đội ta với quân đội nước ngoài qua các video trên mạng', behavior: 'Xem các video quảng cáo hào nhoáng về bữa ăn, doanh trại, lương bổng của lính nước ngoài trên YouTube, TikTok rồi bình luận so sánh khập khiễng, tỏ thái độ bất mãn với điều kiện sinh hoạt hiện tại của đơn vị.', solution: 'Giáo dục sâu sắc về bản chất cách mạng, điều kiện kinh tế đất nước và sự khác biệt giữa video quảng cáo tuyển quân với thực tế chiến trường; biểu dương những tấm gương vượt khó và làm tốt công tác bảo đảm đời sống vật chất, tinh thần tại đại đội.' },
+      { id: 7, group: 1, title: 'Nghe các kênh đọc truyện, bình luận thời sự "lề trái" trên YouTube khi đi làm nhiệm vụ lẻ hoặc giờ nghỉ', behavior: 'Quân nhân (nhất là lái xe đường dài, thợ kỹ thuật, chiến sĩ gác hoặc làm việc độc lập) có thói quen cắm tai nghe mở YouTube tự động chuyển bài. Sau khi hết truyện hoặc nhạc, YouTube tự động phát sang các kênh bình luận chính trị phản động mà quân nhân vẫn nghe thụ động.', solution: 'Nhắc nhở bộ đội tắt tính năng "Tự động phát" (Autoplay) trên YouTube; kiểm tra danh sách kênh đăng ký và định hướng các ứng dụng nghe sách nói, podcast chính thống, an toàn.' },
+      { id: 8, group: 1, title: 'Dao động tư tưởng trước các thông tin xuyên tạc về công tác cán bộ, kỷ luật trong Quân đội', behavior: 'Khi báo chí công bố xử lý kỷ luật một số cá nhân vi phạm trong Quân đội, các trang mạng xấu độc lập tức thổi phồng thành "đấu đá nội bộ", khiến một số cán bộ trẻ, QNCN nảy sinh tâm lý hoang mang, giảm sút niềm tin.', solution: 'Kịp thời định hướng tư tưởng trước toàn đơn vị: việc xử lý nghiêm sai phạm là biểu hiện của sự minh bạch, làm trong sạch đội ngũ chứ không phải sự suy yếu; giữ vững niềm tin của bộ đội vào sự lãnh đạo của Đảng.' },
+      { id: 9, group: 1, title: 'Tự ý tranh luận chính trị gay gắt nhưng thiếu lập luận sắc bén, bị đối tượng xấu gài bẫy chụp màn hình', behavior: 'Quân nhân có tinh thần trách nhiệm nhưng nóng nảy, dùng tài khoản cá nhân mặc quân phục vào phần bình luận của các trang phản động để chửi bới, văng tục. Đối tượng xấu chụp lại màn hình những câu văng tục đó để rêu rao rằng "bộ đội văn hóa thấp, côn đồ".', solution: 'Quán triệt rõ phương pháp đấu tranh trên không gian mạng phải có tổ chức, có luận cứ sắc bén và văn minh; tuyệt đối không tự ý dùng ngôn từ chợ búa khi đang mang danh nghĩa quân nhân để tránh mắc bẫy khiêu khích.' },
+      { id: 10, group: 1, title: 'Thờ ơ, vô cảm trước các đợt sinh hoạt chính trị, đấu tranh bảo vệ nền tảng tư tưởng của Đảng trên mạng', behavior: 'Coi việc chia sẻ thông tin tích cực, đấu tranh phản bác quan điểm sai trái là "việc của cấp trên, của cơ quan chính trị", chỉ làm đối phó lấy lệ để chụp ảnh màn hình báo cáo rồi xóa đi ngay.', solution: 'Đổi mới hình thức tuyên truyền, gắn nội dung bảo vệ nền tảng tư tưởng với chính truyền thống đơn vị, gương người tốt việc tốt tại đại đội để bộ đội thấy gần gũi, tự hào và tự giác lan tỏa.' },
+
+      // NHÓM II (11-20)
+      { id: 11, group: 2, title: 'Quay TikTok, Livestream trên buồng lái phương tiện quân sự hoặc trong khu kỹ thuật, nhà xe', behavior: 'Muốn khoe công việc đặc thù, thích nhận được sự ngưỡng mộ của bạn bè trên mạng nên vừa điều khiển phương tiện hoặc bảo dưỡng vũ khí trang bị vừa bật điện thoại quay video, làm lộ biển số xe quân sự, trang bị, chủng loại hàng hóa và tuyến đường.', solution: 'Quản lý chặt chẽ điện thoại trước khi bước vào khu kỹ thuật hoặc lên xe làm nhiệm vụ; kiểm tra đột xuất các tài khoản TikTok của đội ngũ lái xe, thợ kỹ thuật; xử lý nghiêm các trường hợp vừa lái xe vừa dùng điện thoại gây mất an toàn và lộ bí mật.' },
+      { id: 12, group: 2, title: 'Bật định vị GPS trên ứng dụng thể thao (Strava, Garmin) khi chạy bộ, rèn luyện trong và quanh doanh trại', behavior: 'Quân nhân yêu thích chạy bộ muốn ghi lại quãng đường, tốc độ để khoe thành tích trên mạng mà không biết rằng ứng dụng đang vẽ lại chính xác bản đồ đường tuần tra, chu vi doanh trại và vị trí các khu nhà làm việc trên bản đồ vệ tinh công khai.', solution: 'Quán triệt tác hại của bản đồ nhiệt (Heatmap) tình báo nguồn mở; yêu cầu tắt hoàn toàn quyền truy cập vị trí của các ứng dụng thể thao hoặc thiết lập "vùng ẩn danh" bán kính rộng quanh khu vực đóng quân.' },
+      { id: 13, group: 2, title: 'Chụp ảnh văn bản, lịch trực, lệnh điều động, kế hoạch vận chuyển gửi qua Zalo, Messenger dân sự', behavior: 'Ngại gõ lại văn bản hoặc muốn truyền đạt nhanh cho cấp dưới, đồng đội nên tiện tay lấy điện thoại chụp nguyên trang văn bản có con dấu, chữ ký chỉ huy, phiên hiệu đơn vị gửi qua các nhóm chat mạng xã hội.', solution: 'Cấm tuyệt đối việc chụp ảnh văn bản quân sự lưu trong thư viện ảnh điện thoại hoặc gửi qua mạng xã hội; kiểm tra ngẫu nhiên mục "Ảnh/File đã gửi" trong các nhóm Zalo công việc của đơn vị để chấn chỉnh ngay.' },
+      { id: 14, group: 2, title: 'Đưa văn bản, báo cáo nội bộ lên các công cụ AI (ChatGPT, Gemini) hoặc web chuyển ảnh thành chữ (OCR) miễn phí', behavior: 'Quân nhân được giao soạn thảo báo cáo, tổng kết, tham luận nhưng muốn làm nhanh nên tải toàn bộ dữ liệu quân số, phiên hiệu, tình hình thực lực trang bị của đơn vị lên các nền tảng AI trực tuyến để nhờ viết hộ hoặc tóm tắt.', solution: 'Phổ biến kiến thức về cơ chế lưu trữ dữ liệu huấn luyện của AI trên máy chủ nước ngoài; hướng dẫn bộ đội nếu sử dụng công nghệ hỗ trợ học tập thì tuyệt đối phải ẩn danh hóa 100% số liệu, phiên hiệu, địa danh và không dùng cho văn bản nội bộ.' },
+      { id: 15, group: 2, title: 'Lắp camera hành trình cá nhân có kết nối 4G/Cloud hoặc dùng điện thoại làm camera hành trình trên xe quân sự', behavior: 'Lái xe tự trang bị camera hành trình có tính năng truyền dữ liệu trực tiếp lên đám mây (Cloud) để xem lại trên điện thoại, vô tình truyền toàn bộ hình ảnh đường ra vào doanh trại, kho tàng, điểm giao nhận hàng quân sự lên máy chủ của nhà sản xuất nước ngoài.', solution: 'Phối hợp với cơ quan Kỹ thuật và Bảo vệ an ninh kiểm tra toàn bộ thiết bị điện tử lắp thêm trên cabin phương tiện; chỉ sử dụng thiết bị lưu trữ thẻ nhớ nội bộ được đơn vị cấp phép và quản lý.' },
+      { id: 16, group: 2, title: 'Chụp ảnh Thẻ sĩ quan, QNCN, Chứng minh thư quân đội, Giấy phép lái xe quân sự đăng lên mạng hoặc gửi cho bên thứ ba', behavior: 'Khoe quyết định thăng quân hàm, nâng lương lên Facebook hoặc chụp ảnh giấy tờ quân sự gửi qua mạng để xác minh khi mua hàng trả góp, đăng ký dịch vụ trực tuyến.', solution: 'Cảnh báo nguy cơ tội phạm mạng lấy ảnh giấy tờ thật để chỉnh sửa Photoshop đi lừa đảo chiếm đoạt tài sản; yêu cầu kiểm tra và xóa toàn bộ ảnh chụp giấy tờ quân sự trong điện thoại cá nhân và trên mạng xã hội.' },
+      { id: 17, group: 2, title: 'Cắm điện thoại cá nhân, thiết bị phát Wifi (USB 4G) vào máy tính quân sự để sạc pin hoặc lấy tài liệu', behavior: 'Tiện tay cắm cáp điện thoại vào cổng USB của máy tính văn phòng đơn vị để sạc pin khi làm việc, vô tình kích hoạt chế độ truyền dữ liệu hoặc chia sẻ kết nối mạng (USB Tethering), làm máy tính nội bộ bị nhiễm mã độc gián điệp.', solution: 'Dán tem niêm phong các cổng USB không sử dụng trên máy tính công vụ; trang bị ổ cắm sạc điện riêng biệt cách xa bàn máy tính làm việc; kiểm tra nhật ký cắm thiết bị ngoại vi định kỳ.' },
+      { id: 18, group: 2, title: 'Gọi điện thoại hình ảnh (Video Call) cho người yêu, gia đình ngay tại phòng ở, vọng gác, khu vực làm việc', behavior: 'Buổi tối hoặc trong giờ nghỉ giải lao, chiến sĩ bật camera gọi video cho người thân ở quê, xoay camera khắp phòng để "khoe chỗ ở, khoe đồng đội", làm lộ tủ súng, sơ đồ phòng ở, bảng phân công nhiệm vụ treo trên tường.', solution: 'Quy định rõ khu vực và khung giờ được phép sử dụng điện thoại; nghiêm cấm bật camera quay quét không gian bên trong phòng làm việc, nhà ở bộ đội và khu vực canh gác.' },
+      { id: 19, group: 2, title: 'Lưu trữ danh bạ đồng đội, chỉ huy kèm theo chức vụ, phiên hiệu đơn vị cụ thể và đồng bộ lên đám mây', behavior: 'Lưu tên trong danh bạ theo kiểu "Thủ trưởng A - Lữ đoàn trưởng Lữ đoàn X", "Anh B - Trợ lý Tác chiến", "Chính trị viên C - Đại đội Y". Khi điện thoại cài các ứng dụng lạ có quyền đọc danh bạ (như Truecaller, App chỉnh ảnh, App vay tiền), toàn bộ sơ đồ tổ chức cán bộ của đơn vị bị hút về máy chủ nước ngoài.', solution: 'Hướng dẫn và kiểm tra trực tiếp danh bạ điện thoại của quân nhân; yêu cầu chỉ lưu tên gọi thông thường, tuyệt đối không ghi kèm cấp bậc, chức vụ, phiên hiệu đơn vị trong danh bạ điện thoại thông minh.' },
+      { id: 20, group: 2, title: 'Kết nối vào các mạng Wifi công cộng không mật khẩu khi đi công tác, dừng nghỉ trên đường hành quân', behavior: 'Khi dừng xe nghỉ dọc đường hoặc đi công tác lẻ, quân nhân tiết kiệm dung lượng 4G nên tự động kết nối vào các mạng Wifi miễn phí tại quán nước, bến xe để đăng nhập tài khoản cá nhân, ngân hàng, email.', solution: 'Giáo dục về nguy cơ tấn công nghe lén (Man-in-the-Middle) qua Wifi giả mạo; yêu cầu bộ đội khi cơ động ngoài doanh trại chỉ sử dụng mạng dữ liệu di động (4G/5G) cá nhân và tắt tính năng tự động kết nối Wifi.' },
+
+      // NHÓM III (21-30)
+      { id: 21, group: 3, title: 'Mặc quân phục (hoặc mặc trang phục nửa quân sự, nửa dân sự) quay các trào lưu (Trend) phản cảm', behavior: 'Mặc áo quân phục nhưng mặc quần đùi, hoặc mặc quần quân trang cởi trần nhảy nhót uốn éo, nhép miệng theo các đoạn nhạc chế dung tục trên TikTok để câu lượt xem (View).', solution: 'Quán triệt nghiêm quy định mang mặc trang phục Quân đội ngay cả khi xuất hiện trên khung hình cá nhân; yêu cầu xóa bỏ video, kiểm điểm trước tập thể để răn đe thói quen "sống ảo" lệch chuẩn.' },
+      { id: 22, group: 3, title: 'Đăng tải hình ảnh, video ăn nhậu, chúc tụng quá chén, hát karaoke nhạy cảm trong ngày nghỉ, phép', behavior: 'Khi về phép hoặc đi ăn liên hoan ngoài đơn vị, quân nhân (hoặc bạn bè đi cùng) quay phát trực tiếp cảnh uống rượu bia say xỉn, nói năng thiếu kiểm soát và gắn thẻ (Tag) tài khoản của quân nhân vào bài viết.', solution: 'Hướng dẫn bộ đội bật tính năng "Phê duyệt thẻ (Tag) trước khi xuất hiện trên dòng thời gian" trên Facebook; nhắc nhở kỹ trước mỗi đợt nghỉ phép, tranh thủ về việc giữ gìn lễ tiết tác phong nơi công cộng.' },
+      { id: 23, group: 3, title: 'Viết trạng thái (Status) bóng gió, than vãn, nói xấu chỉ huy khi bị phê bình hoặc phân công việc khó', behavior: 'Sau khi bị nhắc nhở về tác phong hoặc phải nhận nhiệm vụ trực tăng cường, dọn vệ sinh, bảo dưỡng xe pháo vất vả, quân nhân lên mạng đăng dòng trạng thái bất mãn, chán nản, dùng lời lẽ ám chỉ cấp trên "bất công, trù dập".', solution: 'Nắm bắt qua đội ngũ cán bộ tiểu đội, trung đội và Tổ 3 người; gặp gỡ riêng để lắng nghe, giải tỏa bức xúc trực tiếp trên tinh thần dân chủ, đồng thời phân tích rõ cái sai của việc đưa chuyện nội bộ lên mạng xã hội.' },
+      { id: 24, group: 3, title: 'Tham gia bình luận công kích vùng miền, miệt thị giới tính, chửi bới thô tục trên các diễn đàn bóng đá, game', behavior: 'Khi đội bóng yêu thích thua trận hoặc khi tranh cãi về giải đấu thể thao điện tử (như AoE, Liên Quân), quân nhân dùng chính tài khoản thật có ảnh đại diện mặc quân phục để văng tục, thách thức đánh nhau với người dùng mạng khác.', solution: 'Yêu cầu quân nhân tách biệt rõ sở thích giải trí với danh nghĩa quân nhân; cấm sử dụng hình ảnh mặc quân phục làm ảnh đại diện nếu tài khoản đó thường xuyên tham gia bình luận tại các diễn đàn giải trí phức tạp.' },
+      { id: 25, group: 3, title: 'Chụp ảnh bữa ăn tại bếp ăn đơn vị đăng lên mạng kèm lời lẽ chê bai thiếu khách quan', behavior: 'Trong một bữa ăn không hợp khẩu vị cá nhân, thay vì góp ý qua Hội đồng quân nhân hoặc Hòm thư góp ý, chiến sĩ lại lén chụp ảnh khay cơm (chụp lúc đã ăn dở trông rất lộn xộn) gửi cho người nhà hoặc đăng vào hội nhóm kín để than khổ.', solution: 'Phát huy thực chất dân chủ kinh tế, công khai tiêu chuẩn định lượng hàng ngày và duy trì kênh phản ánh trực tiếp với Chính trị viên; xử lý nghiêm hành vi tung hình ảnh sai lệch làm ảnh hưởng uy tín công tác hậu cần của đơn vị.' },
+      { id: 26, group: 3, title: 'Dùng danh nghĩa quân nhân để "dọa nạt", gây sức ép trong các mâu thuẫn dân sự trên mạng', behavior: 'Khi người thân ở quê có tranh chấp đất đai, va chạm giao thông hoặc mua bán hàng online bị lỗi, quân nhân vào nhắn tin, bình luận khoe cấp bậc, đơn vị để uy hiếp đối phương.', solution: 'Giáo dục nghiêm điều lệnh quản lý bộ đội và 10 lời thề danh dự; nghiêm cấm lợi dụng danh nghĩa Quân đội để can thiệp trái pháp luật vào các quan hệ dân sự.' },
+      { id: 27, group: 3, title: 'Tự nhận cấp bậc, chức vụ cao hơn thực tế trên mạng xã hội để "lấy le" làm quen bạn khác giới', behavior: 'Chiến sĩ nghĩa vụ hoặc quân nhân trẻ mượn quân hàm sĩ quan của cán bộ để chụp ảnh đăng lên các ứng dụng hẹn hò (Tinder, Facebook Dating), tự giới thiệu là sĩ quan chỉ huy nhằm tạo vỏ bọc hào nhoáng.', solution: 'Quản lý chặt chẽ quân trang, quân hàm của cán bộ; giáo dục lòng tự trọng và phẩm chất trung thực của người quân nhân cách mạng; ngăn chặn sớm trước khi dẫn đến các hệ lụy lừa dối tình cảm.' },
+      { id: 28, group: 3, title: 'Đăng tải các hình ảnh tự chế tác, nghịch ngợm vũ khí, trang bị gây phản cảm, mất an toàn', behavior: 'Trong giờ bảo quản vũ khí hoặc huấn luyện trên thao trường, chiến sĩ tạo dáng chĩa súng vào nhau, ngậm đạn, hoặc ngồi lên nóc ca-bin xe quân sự chụp ảnh kiểu "giang hồ mạng" rồi lưu trong máy, đăng lên Story 24 giờ.', solution: 'Cán bộ trung đội, đại đội phải bám sát thao trường, bãi tập, khu kỹ thuật; thu giữ điện thoại trước giờ huấn luyện thực hành và kiểm tra chấn chỉnh ngay các hành vi đùa nghịch mất an toàn với vũ khí trang bị.' },
+      { id: 29, group: 3, title: 'Lập các tài khoản ẩn danh (Nick ảo) để vào các trang "Confession" bôi nhọ cán bộ, đồng đội', behavior: 'Có mâu thuẫn cá nhân hoặc đố kỵ trong bình xét thi đua, khen thưởng nhưng không dám phát biểu trực diện trong hội nghị, nên lập tài khoản ảo gửi bài nặc danh lên mạng để tung tin đồn thất thiệt về đời tư của cán bộ, đồng đội.', solution: 'Kết hợp làm tốt công tác dân chủ ở cơ sở (mở rộng đối thoại trực tiếp, sử dụng hiệu quả hòm thư góp ý nội bộ) với các biện pháp nghiệp vụ để xác minh, làm rõ và xử lý kỷ luật nghiêm kẻ tung tin nặc danh gây chia rẽ nội bộ.' },
+      { id: 30, group: 3, title: 'Quá sa đà vào việc xây dựng kênh cá nhân kiếm tiền (YouTuber, TikToker, Bán hàng online)', behavior: 'Quân nhân (thường là QNCN, sĩ quan trẻ) dành toàn bộ tâm trí trong giờ làm việc để nghĩ kịch bản quay video, trả lời tin nhắn khách hàng, canh giờ livestream bán hàng phụ giúp vợ, dẫn đến bê trễ chức trách nhiệm vụ tại đơn vị.', solution: 'Gặp gỡ nhắc nhở, phân định rõ ranh giới giữa giờ làm việc tại đơn vị và việc phụ giúp gia đình; nhắc nhở quy định của Luật Sĩ quan, Luật QNCN và Luật Phòng chống tham nhũng về việc không được thành lập, quản lý doanh nghiệp, kinh doanh trái quy định.' },
+
+      // NHÓM IV (31-40)
+      { id: 31, group: 4, title: 'Chơi Tài xỉu, Nổ hũ, Xóc đĩa online trong thời gian chờ đợi nhiệm vụ (chờ bốc xếp hàng, nghỉ chặng)', behavior: 'Các kíp xe đi vận chuyển, tổ thợ sửa chữa hoặc bộ phận đi công tác lẻ có khoảng thời gian trống từ 1–2 tiếng trong lúc chờ nhận hàng; do rảnh rỗi nên mở điện thoại chơi thử vài ván game bài "cho vui", bị thuật toán nhà cái nhử cho thắng vài trăm nghìn rồi cuốn vào đánh lớn.', solution: 'Giao trách nhiệm trực tiếp cho Trưởng xe, Tổ trưởng tổ công tác quản lý bộ đội trong thời gian dừng nghỉ; trang bị sách báo, tài liệu học tập hoặc quy định chế độ báo cáo vị trí, tình hình theo khung giờ khi đi thực hiện nhiệm vụ độc lập.' },
+      { id: 32, group: 4, title: 'Cá độ bóng đá qua mạng theo mùa giải (Ngoại hạng Anh, Cúp C1, ASEAN Cup, World Cup)', behavior: 'Quân nhân đam mê bóng đá, ban đầu chỉ cá cược chầu nước, bát phở với đồng đội, sau đó lập tài khoản trên các trang cá độ quốc tế để bắt kèo phạt góc, kèo tỷ số ngay trong lúc đang xem trực tiếp trên điện thoại vào ban đêm.', solution: 'Vào các mùa giải bóng đá lớn, Chính trị viên phải tăng cường kiểm tra đột xuất sau giờ báo thức và giờ ngủ nghỉ ban đêm; chú ý những quân nhân có biểu hiện mắt thâm quầng, ngủ gật trong giờ học tập hoặc bàn tán sâu về "tỷ lệ kèo, chấp bóng".' },
+      { id: 33, group: 4, title: 'Nạp tiền vượt quá khả năng tài chính ("Cày VIP") vào các tựa game chiến thuật, nhập vai trên di động', behavior: 'Chơi các game chiến thuật xây dựng căn cứ, phát triển tướng hoặc game nhập vai có tính cạnh tranh bang hội (liên minh) rất cao. Vì muốn giữ top lực chiến, không chịu thua kém người chơi khác trong máy chủ nên quân nhân dùng toàn bộ tiền lương, thậm chí vay nợ để mua các gói vật phẩm giá hàng triệu đồng mỗi tuần.', solution: 'Nắm bắt danh sách các quân nhân đang chơi game chiến thuật/nhập vai; định hướng rõ ranh giới giữa giải trí lành mạnh và việc "đốt tiền thật mua danh ảo"; kiểm tra biến động tài chính nếu thấy quân nhân vừa lĩnh lương đã hết tiền nhưng nhân vật trong game lại tăng cấp VIP liên tục.' },
+      { id: 34, group: 4, title: 'Rủ rê theo nhóm nhỏ (cùng tiểu đội, cùng kíp xe) góp vốn đánh bạc trực tuyến hoặc đánh lô đề qua Zalo', behavior: 'Một quân nhân biết chơi trước đứng ra làm đầu mối, rủ 3–4 anh em cùng phòng hoặc cùng tổ lái góp mỗi người vài trăm nghìn đồng để "nuôi cầu tài xỉu" hoặc nhắn tin ghi lô đề qua Zalo vào tầm 17h30 – 18h15 hàng ngày.', solution: 'Đặc biệt chú ý khung giờ từ 17h30 đến 18h30 hàng ngày (giờ chốt số và quay thưởng xổ số); nếu thấy nhóm nhỏ hay tụ tập góc khuất nhà xe, nhà tắm nhìn chằm chằm vào điện thoại và có thái độ tiếc nuối hoặc phấn khích bất thường thì phải kiểm tra hành chính ngay.' },
+      { id: 35, group: 4, title: 'Tâm lý "Cay cú gỡ gạc" khi vừa thua mất toàn bộ tháng lương, phụ cấp trên mạng', behavior: 'Đây là "thời điểm vàng" nguy hiểm nhất: Quân nhân vừa bấm thua sạch số tiền lương tháng (từ 5–10 triệu đồng) chỉ trong 15 phút. Tâm trạng rơi vào trạng thái sốc, trống rỗng, hoảng loạn và chỉ có một suy nghĩ duy nhất là phải kiếm ngay một khoản tiền khác nạp vào để lấy lại số tiền vừa mất.', solution: 'Quân nhân ở trạng thái này thường ngồi thẫn thờ, bỏ ăn cơm hoặc lập tức gọi điện thoại dồn dập để hỏi vay tiền. Tổ 3 người và cán bộ trung đội khi thấy biểu hiện này phải báo cáo Chính trị viên can thiệp ngay lập tức để "ngắt cơn" trước khi quân nhân kịp tìm đến App tín dụng đen.' },
+      { id: 36, group: 4, title: 'Trở thành "Đại lý cấp dưới" (Cộng tác viên giới thiệu Link cờ bạc) để lấy tiền hoa hồng gỡ nợ', behavior: 'Khi đã thua sạch tiền, nhà cái trên mạng gợi ý quân nhân lấy mã giới thiệu (Link Referral) đi gửi cho đồng đội trong đơn vị; hễ có đồng đội nào nạp tiền vào chơi thì quân nhân đó sẽ được trích hoa hồng từ 1% – 5% để lấy vốn đánh tiếp.', solution: 'Phổ biến rõ quy định của Bộ luật Hình sự: Hành vi gửi link rủ rê người khác đánh bạc để hưởng hoa hồng đã chuyển hóa từ tội "Đánh bạc" sang tội "Tổ chức đánh bạc" với khung hình phạt tù rất nặng; qua đó triệt tiêu ngay ý đồ lôi kéo đồng đội.' },
+      { id: 37, group: 4, title: 'Mượn điện thoại và tài khoản ngân hàng của chiến sĩ mới/đồng đội hiền lành để làm công cụ đánh bạc', behavior: 'Quân nhân sợ dùng tài khoản ngân hàng chính chủ của mình để nạp/rút tiền cờ bạc sẽ bị đơn vị kiểm tra phát hiện, nên ngọt nhạt mượn điện thoại hoặc nhờ đồng đội chuyển khoản hộ vào tài khoản nhà cái rồi trả tiền mặt.', solution: 'Quán triệt cho toàn thể bộ đội nguyên tắc tuyệt đối không chuyển khoản hộ, không cho mượn tài khoản ngân hàng; khi kiểm tra tài chính cần đối chiếu cả các giao dịch chuyển tiền qua lại bất thường giữa các quân nhân trong cùng đơn vị.' },
+      { id: 38, group: 4, title: 'Mua bán tài khoản game (Mua bán Acc), vật phẩm ảo trên mạng dẫn đến tranh chấp, lừa đảo', behavior: 'Quân nhân bỏ ra từ vài triệu đến vài chục triệu đồng để mua một tài khoản game mạnh từ người lạ trên Facebook mà không qua trung gian uy tín; sau khi chuyển tiền xong thì bị kẻ bán thu hồi lại mật khẩu (Back Acc) và chặn liên lạc, dẫn đến uất ức, tìm cách trả thù hoặc suy sụp.', solution: 'Nhắc nhở bộ đội không thực hiện các giao dịch mua bán tài sản ảo có giá trị lớn trên mạng; nếu đã xảy ra sự việc thì động viên tư tưởng để quân nhân coi đó là bài học đắt giá, không vì tiếc tiền mà làm liều.' },
+      { id: 39, group: 4, title: 'Lén mang điện thoại thứ hai ("Điện thoại cỏ / máy phụ") vào đơn vị để trùm chăn cày game, đánh bạc đêm', behavior: 'Khi đơn vị thu quản lý điện thoại thông minh theo quy định, quân nhân nộp một chiếc điện thoại hỏng hoặc máy phụ đã xóa sạch dữ liệu để đối phó, còn chiếc điện thoại chính (có gắn SIM 4G và cài App cờ bạc/game) thì giấu trong ba lô, gầm giường để sau 22h00 đêm lấy ra sử dụng.', solution: 'Kiểm tra đối chiếu chính xác số IMEI và nhãn hiệu điện thoại quân nhân nộp quản lý với sổ đăng ký ban đầu; tổ chức tuần tra, kiểm tra đột xuất ban đêm, chú ý ánh sáng màn hình hắt ra từ trong màn ngủ hoặc khu vực nhà vệ sinh.' },
+      { id: 40, group: 4, title: 'Mất ngủ mãn tính, suy nhược thần kinh do nghiện game và cờ bạc mạng gây nguy cơ mất an toàn khi làm nhiệm vụ', behavior: 'Thức trắng đêm từ 23h00 đến 4h00 sáng để canh kèo hoặc làm nhiệm vụ trong game; sáng hôm sau bước vào ca gác, giờ huấn luyện hoặc lên buồng lái điều khiển phương tiện vận chuyển trong trạng thái mắt díp lại, phản xạ chậm chạp.', solution: 'Trước khi giao nhiệm vụ canh gác, bắn đạn thật hoặc xuất xe đi công tác, chỉ huy đại đội và Chính trị viên phải trực tiếp quan sát thần thái, sắc mặt của bộ đội; kiên quyết đình chỉ làm nhiệm vụ và cho kiểm tra ngay nếu phát hiện quân nhân có dấu hiệu thiếu ngủ, mệt mỏi bất thường.' },
+
+      // NHÓM V (41-50)
+      { id: 41, group: 5, title: 'Tải App vay tiền nhanh (Tín dụng đen công nghệ) và cấp quyền truy cập toàn bộ danh bạ điện thoại', behavior: 'Cần gấp từ 2 – 5 triệu đồng để trả nợ cờ bạc hoặc tiêu xài cá nhân nhưng ngại hỏi gia đình, quân nhân thấy quảng cáo "Vay siêu tốc chỉ cần CCCD, không thẩm định người thân" nên tải App về và bấm "Cho phép" ứng dụng đọc toàn bộ danh bạ, kho ảnh.', solution: 'Giải thích rõ cơ chế cắt phí đầu (vay 5 triệu chỉ nhận về 3,5 triệu nhưng phải trả gốc 5 triệu sau 7 ngày) và việc toàn bộ số điện thoại của chỉ huy, đồng đội, bố mẹ đã bị App sao lưu về máy chủ để làm con tin đòi nợ; kiểm tra màn hình điện thoại để phát hiện sớm các biểu tượng App vay tiền.' },
+      { id: 42, group: 5, title: 'Rơi vào vòng xoáy "Vay App sau trả App trước" (Đảo nợ dây chuyền)', behavior: 'Khi khoản vay ở App 1 đến hạn mà không có tiền trả, nhân viên của App 1 (đóng vai người tốt) gửi đường link giới thiệu quân nhân sang vay ở App 2, App 3 để lấy tiền trả cho App 1. Chỉ sau 1 tháng, quân nhân đang nợ cùng lúc từ 10 đến 20 App khác nhau với số tiền lãi tăng theo cấp số nhân.', solution: 'Quán triệt thật sâu nguyên tắc "Báo cáo ngay để cắt lỗ" trong bộ quy tắc "5 Không - 3 Báo cáo"; khẳng định rõ việc vay App mới trả App cũ là tự sát về tài chính, yêu cầu quân nhân nếu lỡ vay App 1 phải báo cáo chỉ huy ngay để khoanh nợ gốc.' },
+      { id: 43, group: 5, title: 'Chủ nợ App tín dụng đen gọi điện "khủng bố" chỉ huy, đồng đội và cắt ghép ảnh quân nhân bôi nhọ trên mạng', behavior: 'Khi quân nhân mất khả năng chi trả và tắt máy, các đối tượng đòi nợ thuê dùng phần mềm tự động gọi hàng trăm cuộc vào số điện thoại của Đại đội trưởng, Chính trị viên, Thủ trưởng cấp trên và gia đình để chửi bới, đồng thời ghép mặt quân nhân mặc quân phục vào ảnh nhạy cảm, ảnh cáo phó đăng lên Facebook đơn vị/địa phương.', solution: 'Chính trị viên giữ thái độ bình tĩnh, tuyệt đối không đôi co hay thỏa hiệp với đối tượng đòi nợ qua điện thoại; hướng dẫn cán bộ, chiến sĩ trong đơn vị chặn số lạ, khóa bình luận công khai; làm việc ngay với quân nhân để thống kê chính xác số tiền gốc thực nhận và phối hợp gia đình xử lý dứt điểm, đồng thời báo cáo cơ quan Bảo vệ an ninh.' },
+      { id: 44, group: 5, title: 'Tham gia các "Nhóm đọc lệnh" đầu tư tài chính, ngoại hối (Forex), quyền chọn nhị phân (BO), tiền ảo trên Telegram', behavior: 'Nghe theo lời quảng cáo của các "Chuyên gia tài chính, CEO đọc lệnh" khoe xe sang, tiền mặt trên mạng, quân nhân nạp tiền vào các sàn giao dịch nhị phân (đoán nến xanh - đỏ trong 30 giây) với hy vọng kiếm lợi nhuận 5% – 10%/ngày.', solution: 'Phân tích bản chất các sàn BO thực chất là cờ bạc đội lốt đầu tư tài chính và chủ sàn có thể can thiệp kết quả nến 100%; kiểm tra ứng dụng Telegram trên điện thoại bộ đội để phát hiện sớm các nhóm "Đọc lệnh kéo vốn, Đầu tư thông minh".' },
+      { id: 45, group: 5, title: 'Hỏi vay tiền rải rác nhiều đồng đội trong và ngoài đơn vị với cùng một kịch bản lý do', behavior: 'Quân nhân không hỏi vay một người số tiền lớn (vì dễ bị nghi ngờ) mà nhắn tin hỏi vay từ 10 đến 15 đồng đội, mỗi người từ 500.000 đến 2.000.000 đồng với cùng một lý do: "Vợ ở quê đang nằm viện cần đóng viện phí gấp", "Mẹ ở nhà bị tai nạn", "Cho mình mượn tạm đến mùng 5 có lương trả ngay".', solution: 'Xây dựng thói quen cảnh giác trong tập thể: Hễ có đồng đội hỏi vay tiền với lý do gia đình gặp biến cố, anh em cần thông tin kín đáo cho Chính trị viên. Chính trị viên chỉ cần gọi một cuộc điện thoại về hỏi thăm gia đình ở quê là xác minh được ngay sự thật để ngăn chặn kịp thời.' },
+      { id: 46, group: 5, title: 'Đặt làm giả giấy xác nhận lương, giả chữ ký chỉ huy và con dấu đơn vị trên mạng để vay tín chấp ngân hàng', behavior: 'Cần vay khoản tiền lớn từ 30 – 70 triệu đồng tại các công ty tài chính tiêu dùng (FE Credit, Home Credit, HD Saison...) nhưng sợ đơn vị biết nên lên mạng thuê dịch vụ làm giả giấy xác nhận công tác, bảng lương có đóng dấu giả của đơn vị để nộp hồ sơ vay online.', solution: 'Cảnh báo nghiêm khắc đây là hành vi phạm tội "Làm giả con dấu, tài liệu của cơ quan, tổ chức" theo Điều 341 Bộ luật Hình sự (sẽ bị tước quân tịch và xử lý hình sự ngay khi phát hiện); đồng thời nắm chắc nhu cầu vay vốn chính đáng của quân nhân để hướng dẫn thủ tục đúng quy định.' },
+      { id: 47, group: 5, title: 'Mang Thẻ sĩ quan, QNCN, CCCD hoặc giấy tờ xe đi cầm cố qua các hội nhóm cho vay trên mạng', behavior: 'Khi không còn khả năng vay qua App, quân nhân liên hệ các đối tượng cho vay lãi ngày quanh khu vực đóng quân hoặc trên mạng xã hội, đem cắm giấy tờ định danh quân sự để lấy tiền mặt.', solution: 'Duy trì nghiêm chế độ kiểm tra hành chính, kiểm tra giấy tờ tùy thân (Thẻ sĩ quan/QNCN, CCCD, Giấy phép lái xe, Bảo hiểm y tế) định kỳ hàng tuần hoặc đột xuất; nếu quân nhân báo "để quên ở nhà" hoặc "mất chưa kịp làm lại" thì phải truy xét đến cùng nguyên nhân.' },
+      { id: 48, group: 5, title: 'Bán hoặc cầm cố tư trang cá nhân (điện thoại đắt tiền, đồng hồ, nhẫn cưới, xe máy) nhưng nói dối là "gửi về quê / đem đi sửa"', behavior: 'Quân nhân đang dùng điện thoại iPhone đời mới, đeo đồng hồ, đi xe máy cá nhân bỗng nhiên chuyển sang dùng điện thoại cũ màn hình nứt, không đeo đồng hồ nữa; khi chỉ huy hỏi thì giải thích quanh co là "điện thoại hỏng đang gửi đi bảo hành" hoặc "đưa cho em trai ở quê dùng".', solution: 'Đây là dấu hiệu báo động đỏ về việc quân nhân đã cạn kiệt nguồn tiền mặt và đang tự thanh lý tài sản để trả nợ ngầm. Chính trị viên cần lập tức kiểm tra chéo thông tin với gia đình và gọi quân nhân vào làm việc sâu về tình hình tài chính.' },
+      { id: 49, group: 5, title: 'Lợi dụng nhiệm vụ được giao (mua thực phẩm, thanh toán tiền xăng dầu, vật tư, giữ quỹ) để chiếm dụng tiền công nạp vào mạng', behavior: 'Quân nhân làm công tác quản lý, tiếp phẩm, lái xe, nhân viên kỹ thuật được giao cầm một khoản tiền mặt của đơn vị đi mua hàng hoặc thanh toán. Do đang khát nước gỡ bạc, quân nhân nảy sinh ý định "mượn tạm" tiền công nạp vào tài khoản đánh 1 ván cho nhân đôi rồi rút ra trả lại ngay, nhưng kết quả là mất trắng cả tiền công.', solution: 'Thực hiện nguyên tắc tài chính minh bạch, thanh quyết toán ngay trong ngày, không để tiền mặt tồn đọng lâu trong tay cá nhân; tuyệt đối không giao nhiệm vụ cầm tiền, quản lý vật tư xăng dầu cho những quân nhân đang có biểu hiện nghi vấn về tài chính hoặc mê trò chơi trên mạng.' },
+      { id: 50, group: 5, title: 'Khủng hoảng tâm lý tột độ, nảy sinh ý định tự sát hoặc đào ngũ, bỏ đơn vị đi trốn nợ mạng', behavior: 'Khi khoản nợ đã vượt quá sức chịu đựng (cả gia đình ở quê cũng không gánh nổi), chủ nợ dọa về tận đơn vị và quê nhà, quân nhân rơi vào trạng thái trầm cảm cấp tính: viết thư tuyệt mệnh hoặc nhắn tin dặn dò kỳ lạ cho vợ/bố mẹ trên Zalo, tặng lại đồ đạc cá nhân cho đồng đội, tìm đến các khu vực vắng vẻ hoặc chuẩn bị quần áo dân sự để trốn khỏi đơn vị.', solution: 'Khi phát hiện quân nhân vỡ nợ lớn, nguyên tắc số 1 của Chính trị viên là bảo đảm an toàn tính mạng tuyệt đối cho bộ đội: Cử cán bộ và Tổ 3 người kèm sát 24/24 giờ (kể cả khi đi vệ sinh, ban đêm), cách ly khỏi các vật dụng nguy hiểm, ổn định tâm lý bằng thái độ bao dung ("Còn người là còn tất cả, đơn vị và gia đình sẽ cùng đồng chí tháo gỡ"), đồng thời mời gia đình lên đơn vị phối hợp giải quyết.' },
+
+      // NHÓM VI (51-60)
+      { id: 51, group: 6, title: 'Nhận cuộc gọi Video Deepfake hoặc tin nhắn Zalo giả mạo Thủ trưởng đơn vị yêu cầu chuyển tiền gấp', behavior: 'Kẻ gian lập tài khoản Zalo dùng đúng ảnh và tên của Thủ trưởng cấp trên (hoặc chiếm quyền tài khoản thật), nhắn tin cho cán bộ đại đội/nhân viên: "Chú đang ngồi tiếp khách trên cơ quan cấp trên, chuyển gấp vào số tài khoản này 10 triệu để chú xử lý việc đột xuất, chiều về đơn vị chú gửi lại tiền mặt". Thậm chí chúng gọi video 3 giây (hình ảnh Thủ trưởng đang gật đầu nhưng tín hiệu chập chờn rồi tắt) để tạo lòng tin tuyệt đối.', solution: 'Quán triệt quy tắc bất di bất dịch: Mọi yêu cầu chuyển tiền qua tin nhắn mạng xã hội đều phải xác minh bằng cuộc gọi thoại di động thông thường (GSM) hoặc gặp trực tiếp; chú ý kiểm tra tên chủ tài khoản ngân hàng nhận tiền (kẻ lừa đảo luôn dùng tài khoản mang tên người lạ hoặc tên công ty ma).' },
+      { id: 52, group: 6, title: 'Bị đối tượng giả danh Công an, Viện kiểm sát, Điều tra hình sự Quân đội thao túng tâm lý', behavior: 'Đối tượng gọi điện đọc chính xác họ tên, ngày sinh, số CCCD, đơn vị của quân nhân và thông báo quân nhân có liên quan đến một đường dây rửa tiền, buôn bán ma túy xuyên quốc gia; gửi hình ảnh "Lệnh bắt tạm giam" giả mạo qua Zalo. Chúng yêu cầu quân nhân phải ra nhà nghỉ hoặc góc vắng làm việc qua điện thoại, cấm báo cáo chỉ huy và buộc chuyển toàn bộ tiền vào "Tài khoản tạm giữ phục vụ điều tra" hoặc cài ứng dụng dịch vụ công giả mạo.', solution: 'Khẳng định rõ với bộ đội: Cơ quan điều tra của Quân đội hay Công an không bao giờ làm việc qua điện thoại, không bao giờ gửi lệnh bắt qua Zalo và không bao giờ yêu cầu chuyển tiền để chứng minh trong sạch. Khi thấy quân nhân cầm điện thoại ra góc vắng nói chuyện với thái độ sợ sệt, toát mồ hôi thì phải tiếp cận can thiệp ngay.' },
+      { id: 53, group: 6, title: 'Sập bẫy "Làm nhiệm vụ online hưởng hoa hồng" (Chốt đơn ảo Shopee, TikTok, đặt phòng khách sạn)', behavior: 'Quân nhân (đặc biệt là chiến sĩ mới, quân nhân có hoàn cảnh kinh tế khó khăn muốn kiếm thêm vài trăm nghìn gửi về quê) thấy quảng cáo tuyển cộng tác viên chỉ cần bấm "Thích" video TikTok hoặc thanh toán đơn hàng ảo là được hoàn gốc cộng 10% – 20% hoa hồng. Sau 3 lần đầu nhận được 150.000 đồng tiền thật, đến đơn hàng thứ 4 trị giá 5 triệu đồng thì hệ thống báo "lỗi cú pháp", bắt nạp thêm 15 triệu, 30 triệu mới cho rút tiền ra.', solution: 'Phân tích rõ kịch bản "thả con săn sắt, bắt con cá rô" của các ổ nhóm lừa đảo đặt tại Campuchia; quán triệt tuyệt đối không tham gia bất kỳ công việc làm thêm trực tuyến nào yêu cầu phải nạp tiền trước để làm nhiệm vụ.' },
+      { id: 54, group: 6, title: 'Bán, cho thuê hoặc cho mượn tài khoản ngân hàng, SIM điện thoại chính chủ để lấy tiền hoa hồng', behavior: 'Khi đi tranh thủ hoặc qua lời rủ rê trên mạng, quân nhân được trả từ 500.000 đến 2.000.000 đồng chỉ để ra ngân hàng mở một tài khoản mới (kèm đăng ký sinh trắc học khuôn mặt) hoặc đăng ký SIM chính chủ rồi giao lại cho người khác.', solution: 'Giáo dục pháp luật sâu kỹ: Khi tội phạm dùng tài khoản đó để nhận tiền lừa đảo của hàng trăm nạn nhân khác, công an truy vết theo mã định danh CCCD sẽ khởi tố chính quân nhân đứng tên tài khoản về tội "Thu thập, tàng trữ, trao đổi, mua bán, công khai hóa trái phép thông tin về tài khoản ngân hàng" hoặc đồng phạm tội "Rửa tiền".' },
+      { id: 55, group: 6, title: 'Nhấp vào đường link giả mạo ngân hàng, nhà mạng hoặc cài đặt file .apk chứa mã độc chiếm quyền điều khiển', behavior: 'Quân nhân nhận được tin nhắn SMS mang tên thương hiệu ngân hàng (SMS Brandname giả mạo qua trạm BTS lậu) báo "Tài khoản của quý khách bị khóa, truy cập link... để xác thực" hoặc tải các bản game lậu, phần mềm xem phim người lớn ngoài kho ứng dụng Google Play. Khi cài đặt xong, màn hình điện thoại tối đen trong vài phút, kẻ gian từ xa điều khiển điện thoại tự mở App ngân hàng, tự quét khuôn mặt đã lưu và rút sạch tiền.', solution: 'Hướng dẫn bộ đội kiểm tra cài đặt bảo mật trên điện thoại Android (Tắt quyền "Cài đặt ứng dụng không rõ nguồn gốc" và bật "Google Play Protect"); nếu lỡ bấm vào link lạ thấy máy đơ lag thì phản xạ đầu tiên là rút khay SIM hoặc tắt nguồn điện thoại ngay lập tức để ngắt kết nối điều khiển của tin tặc, sau đó báo chỉ huy khóa tài khoản ngân hàng.' },
+      { id: 56, group: 6, title: 'Lừa đảo mua hàng giá rẻ, mua xe máy thanh lý hải quan, phụ tùng, đồ công nghệ trên mạng', behavior: 'Quân nhân thấy các trang fanpage chạy quảng cáo bán xe máy SH, Exciter "hàng thanh lý hải quan trốn thuế" hoặc bán điện thoại iPhone với giá chỉ bằng 1/3 giá thị trường; đối tượng yêu cầu chuyển khoản đặt cọc trước từ 2 – 5 triệu đồng tiền "phí vận chuyển, làm giấy tờ đi đường" rồi chặn liên lạc.', solution: 'Cảnh báo bộ đội không mua các mặt hàng không rõ nguồn gốc, hàng quảng cáo "trốn thuế, thanh lý hải quan" trên mạng (vừa bị lừa mất tiền cọc, vừa có nguy cơ tiêu thụ tài sản do người khác phạm tội mà có); tuyệt đối không chuyển tiền đặt cọc cho người bán lạ trên mạng xã hội.' },
+      { id: 57, group: 6, title: 'Lừa đảo "Chạy trường, chạy chuyển vùng, nâng bậc thợ, chuyển chế độ QNCN" qua không gian mạng', behavior: 'Quân nhân có nguyện vọng thiết tha được chuyển chế độ phục vụ lâu dài trong Quân đội, đi học hoặc thuyên chuyển về gần nhà; khi tâm sự trong các hội nhóm trên mạng thì có đối tượng tiếp cận, tự xưng là "cán bộ cơ quan cấp trên" hoặc "người nhà của Thủ trưởng", nhận vài chục triệu đồng để "lo lót chỉ tiêu" rồi chiếm đoạt.', solution: 'Công khai, minh bạch toàn bộ tiêu chuẩn, quy trình, chỉ tiêu công tác cán bộ, quân lực tại đơn vị; khẳng định mọi trường hợp vòi vĩnh tiền bạc trên mạng để chạy việc đều là lừa đảo 100%; khuyến khích bộ đội có nguyện vọng chính đáng thì báo cáo trực tiếp với cấp ủy, chỉ huy đơn vị.' },
+      { id: 58, group: 6, title: 'Lừa đảo nhận bưu phẩm, quà tặng từ nước ngoài hoặc trúng thưởng lớn qua mạng', behavior: 'Quân nhân được một "Việt kiều" hoặc "quân nhân nước ngoài" mới quen trên mạng thông báo gửi tặng một thùng quà giá trị lớn (điện thoại, đồng hồ, ngoại tệ) về Việt Nam; vài ngày sau có người giả danh nhân viên Hải quan sân bay Nội Bài gọi điện yêu cầu nộp từ 5 – 20 triệu đồng "phí thông quan, phạt ngoại tệ" mới được nhận hàng.', solution: 'Quán triệt rõ đây là kịch bản lừa đảo kinh điển; cơ quan Hải quan không bao giờ gọi điện yêu cầu cá nhân chuyển khoản phí phạt vào tài khoản cá nhân để nhận quà quốc tế.' },
+      { id: 59, group: 6, title: 'Lừa đảo "Giao hàng thu tiền hộ (Ship COD)" tại cổng đơn vị khi quân nhân đang bận làm nhiệm vụ', behavior: 'Kẻ gian thu thập thông tin họ tên, số điện thoại của quân nhân (từ các vỏ bọc hàng cũ bị vứt bỏ mà không xé nhãn thông tin), sau đó gửi các bưu phẩm rỗng (bên trong chỉ có cục gạch hoặc chiếc áo rách) trị giá 200.000 – 500.000 đồng đến cổng doanh trại. Do quân nhân đang ở thao trường hoặc đang đi xe vắng, liền nhờ chiến sĩ vệ binh hoặc đồng đội ở nhà ứng tiền ra nhận hộ.', solution: 'Hướng dẫn bộ đội khi vứt vỏ hộp bưu phẩm phải xé nát hoặc gạch xóa phần mã vận đơn có tên và số điện thoại; quy định tại cổng vệ binh chỉ nhận hàng khi chính chủ đã kiểm tra đúng mã đơn hàng trên ứng dụng mua sắm của mình.' },
+      { id: 60, group: 6, title: 'Lừa đảo kêu gọi từ thiện ảo hoặc giả mạo tin nhắn đồng đội cũ gặp hoạn nạn', behavior: 'Kẻ gian hack Facebook của một người bạn cùng nhập ngũ năm xưa, nhắn tin hàng loạt cho anh em trong danh sách bạn bè với nội dung đang bị tai nạn giao thông trên đường, cần mượn gấp 2 triệu đồng để đền bù hoặc vào viện. Đánh vào tình cảm đồng ngũ gắn bó, quân nhân chuyển tiền ngay mà không gọi điện hỏi lại.', solution: 'Nhắc nhở bộ đội luôn thực hiện bước xác minh bằng cuộc gọi thoại trực tiếp hoặc hỏi chéo một người bạn chung khác trước khi chuyển tiền giúp đỡ bất kỳ ai trên mạng xã hội.' },
+
+      // NHÓM VII (61-70)
+      { id: 61, group: 7, title: 'Sập "Bẫy tình" và bị quay lén video nhạy cảm để tống tiền (Sextortion)', behavior: 'Quân nhân trẻ, độc thân vào ban đêm được một tài khoản nữ có ảnh đại diện quyến rũ chủ động kết bạn Zalo, Telegram, gạ gẫm gọi video tâm sự rồi cởi đồ (thực chất đối tượng dùng một đoạn video quay sẵn của cô gái khác phát lên màn hình). Khi quân nhân bị kích thích và làm hành động nhạy cảm trước camera (lộ rõ khuôn mặt, thậm chí lộ không gian giường tầng đơn vị), đối tượng lập tức cắt ghép video đó cùng danh sách bạn bè Facebook của quân nhân, đe dọa nếu không chuyển 10 – 20 triệu đồng sẽ gửi cho chỉ huy và bố mẹ.', solution: 'Giáo dục thẳng thắn, không né tránh cho bộ đội về thủ đoạn Sextortion; quán triệt nếu lỡ mắc bẫy thì tuyệt đối không chuyển dù chỉ 1 đồng (vì chuyển lần 1 chúng sẽ tống tiền tiếp lần 2, lần 3 không bao giờ dừng lại), lập tức khóa tài khoản mạng xã hội và Báo cáo ngay cho Chính trị viên để đơn vị có biện pháp bảo vệ danh dự và chặn đứng kẻ tống tiền.' },
+      { id: 62, group: 7, title: 'Lừa đảo tình cảm dài hạn kết hợp dẫn dụ đầu tư (Romance Scam / "Mổ lợn")', behavior: 'Một tài khoản phụ nữ tự xưng làm việc tại ngân hàng, tập đoàn lớn hoặc ở nước ngoài, nhắn tin quan tâm quân nhân suốt 2–3 tháng trời (hỏi han giờ ăn, giờ gác, động viên khi vất vả) khiến quân nhân nảy sinh tình yêu sâu đậm dù chưa từng gặp mặt ngoài đời. Sau đó, cô gái rủ quân nhân cùng "góp quỹ xây dựng tổ ấm tương lai" bằng cách nạp tiền vào một trang web đầu tư vàng/chứng khoán hoặc mua hàng hưởng chênh lệch do cô ta gửi link.', solution: 'Quan tâm nắm bắt chuyện tình cảm của các quân nhân chưa vợ; khi thấy chiến sĩ khoe "mới quen bạn gái trên mạng rất giàu và tâm lý, nhưng chưa từng gặp mặt trực tiếp" thì Chính trị viên cần hỏi sâu để nhận diện sớm kịch bản "nuôi béo để thịt" của tội phạm mạng.' },
+      { id: 63, group: 7, title: 'Kẻ gian gọi điện về quê lừa đảo vợ, bố mẹ quân nhân rằng "Chồng/Con ở đơn vị bị tai nạn nặng cần chuyển tiền cấp cứu"', behavior: 'Nắm được thời điểm bộ đội đang đi hành quân, lái xe trên đường, đang huấn luyện ngoài thao trường hoặc trong giờ thu điện thoại (gia đình gọi vào máy quân nhân sẽ báo "thuê bao không liên lạc được"), kẻ gian gọi cho vợ hoặc mẹ quân nhân ở quê bằng giọng hốt hoảng: "Tôi là chỉ huy của đồng chí X, đồng chí ấy vừa bị tai nạn xe quân sự chấn thương sọ não đang ở viện Quân y, gia đình chuyển gấp 30 triệu vào tài khoản bác sĩ để mổ ngay".', solution: 'Ngay khi tiếp nhận chiến sĩ hoặc khi đơn vị có sự thay đổi cán bộ, Chính trị viên phải gửi Phiếu thông tin liên lạc chính thức (gồm số điện thoại của Chính trị viên, Đại đội trưởng và trực ban đơn vị) về cho gia đình quân nhân; dặn kỹ hậu phương: "Mọi thông tin liên quan đến sức khỏe của bộ đội, gia đình bắt buộc phải gọi trực tiếp vào số điện thoại của Chính trị viên đại đội để kiểm chứng, tuyệt đối không chuyển tiền cho người lạ".' },
+      { id: 64, group: 7, title: 'Vợ hoặc người thân của quân nhân ở nhà bị lừa đảo qua mạng dẫn đến khủng hoảng kinh tế gia đình', behavior: 'Vợ của sĩ quan, QNCN ở quê đang nuôi con nhỏ (nghỉ thai sản hoặc làm tự do) rất dễ trở thành mục tiêu của bọn lừa đảo "Làm nhiệm vụ chốt đơn Shopee tại nhà" hoặc "Tuyển mẫu nhí cho con". Khi người vợ bị lừa mất toàn bộ số tiền tiết kiệm của hai vợ chồng (hàng chục đến hàng trăm triệu đồng), quân nhân ở đơn vị nhận tin dữ sẽ rơi vào trạng thái sốc tâm lý, cãi vã gay gắt với vợ qua điện thoại, mất tập trung hoàn toàn khi làm nhiệm vụ.', solution: 'Khuyến khích quân nhân thường xuyên chia sẻ các bài tuyên truyền phòng chống lừa đảo của đơn vị về cho vợ và bố mẹ ở nhà cùng đọc; khi gia đình quân nhân không may gặp chuyện, Chính trị viên cần kịp thời động viên, phân tích để quân nhân bình tĩnh làm chỗ dựa tinh thần cho vợ con, tránh đổ lỗi làm tan vỡ hạnh phúc gia đình.' },
+      { id: 65, group: 7, title: 'Mâu thuẫn tình yêu, ghen tuông qua mạng xã hội làm chiến sĩ suy sụp trong giờ gác, giờ lái xe', behavior: 'Chiến sĩ đang yêu xa, dùng toàn bộ thời gian nghỉ để kiểm tra trạng thái "Đang hoạt động" (chấm xanh) trên Facebook/Zalo của người yêu; khi thấy người yêu không nghe máy hoặc có người lạ thả tim ảnh liền ghen tuông, cãi vã, đập điện thoại, khóc lóc hoặc bỏ ăn, tâm tư bất ổn khi bước vào ca gác đêm (mang theo vũ khí) hoặc khi lên xe làm nhiệm vụ.', solution: 'Tuyệt đối không bố trí gác đêm (nhất là các vọng gác độc lập có trang bị súng đạn) hoặc giao lái xe đi xa đối với quân nhân vừa xảy ra đổ vỡ tình cảm, cãi vã gay gắt với người yêu/vợ qua điện thoại; phân công cán bộ và Tổ 3 người tâm sự, tháo gỡ kịp thời.' },
+      { id: 66, group: 7, title: 'Đưa chuyện mâu thuẫn vợ chồng, lục đục gia đình lên mạng xã hội để "bóc phốt" nhau', behavior: 'Khi hai vợ chồng có xích mích, quân nhân (hoặc người vợ ở nhà) đăng ảnh tin nhắn cãi nhau, viết bài kể tội đối phương lên Facebook cá nhân, thậm chí người vợ vào tận danh sách bạn bè là đồng đội, chỉ huy trong đơn vị của chồng để nhắn tin kể lể, gây dư luận không tốt.', solution: 'Chính trị viên chủ động làm công tác hòa giải hậu phương; gặp gỡ quân nhân và khéo léo trao đổi qua điện thoại với người vợ để gỡ bỏ các bài viết nóng giận trên mạng, giữ gìn uy tín cho cả gia đình và đơn vị.' },
+      { id: 67, group: 7, title: 'Sử dụng các ứng dụng hẹn hò ẩn danh (Tinder, Zalo Tìm quanh đây, Telegram) dẫn đến quan hệ bất chính', behavior: 'Quân nhân đã có gia đình nhưng do công tác xa nhà nên bật các tính năng tìm bạn quanh khu vực đóng quân, phát sinh mối quan hệ ngoài luồng qua mạng, dẫn đến nguy cơ vi phạm Luật Hôn nhân và gia đình, bị đối phương đến tận cổng đơn vị làm ầm ĩ hoặc gửi đơn thư tố cáo.', solution: 'Giáo dục đạo đức, lối sống và trách nhiệm người chồng, người cha của cán bộ, QNCN; nắm bắt dư luận địa phương nơi đóng quân và kịp thời chấn chỉnh ngay khi phát hiện quân nhân có biểu hiện nhắn tin lén lút, xóa lịch sử trò chuyện bất thường.' },
+      { id: 68, group: 7, title: 'Bị người yêu cũ đe dọa tung ảnh, tin nhắn nhạy cảm lên mạng hoặc gửi về đơn vị khi chia tay', behavior: 'Trong thời gian yêu nhau, quân nhân và bạn gái có gửi cho nhau những hình ảnh, đoạn chat riêng tư. Khi chia tay hoặc khi quân nhân chuẩn bị kết hôn với người khác, đối phương vì hận tình nên nhắn tin đe dọa sẽ gửi toàn bộ cho chỉ huy đơn vị để "phá nát sự nghiệp".', solution: 'Quân nhân cần chủ động báo cáo trung thực với Chính trị viên trước; đơn vị sẽ phối hợp tư vấn pháp lý, răn đe đối phương về hành vi "Làm nhục người khác" trên không gian mạng để bảo vệ quân nhân và xử lý êm thấm từ gốc.' },
+      { id: 69, group: 7, title: 'Kịch bản lừa đảo "Trách nhiệm tình cảm / Báo tin có thai giả" sau khi quen qua mạng', behavior: 'Quân nhân trẻ quen bạn gái qua mạng và có gặp gỡ trong kỳ nghỉ phép; sau đó cô gái (hoặc nhóm đối tượng dàn cảnh) gửi hình ảnh que thử thai 2 vạch, giấy siêu âm tải trên mạng về qua Zalo, yêu cầu quân nhân phải chuyển ngay 10 – 15 triệu đồng để "giải quyết êm đẹp, nếu không sẽ mang bụng bầu lên tận cổng doanh trại tìm chỉ huy".', solution: 'Hướng dẫn quân nhân bình tĩnh báo cáo chỉ huy; kiểm tra kỹ tính xác thực của hình ảnh (thường là ảnh lấy trên Google) và phối hợp gia đình xác minh thực tế tại địa phương, không để quân nhân vì hoảng sợ mà tự ý chuyển tiền cho nhóm lừa đảo.' },
+      { id: 70, group: 7, title: 'Áp lực tâm lý do "So sánh hạnh phúc ảo" trên mạng xã hội với điều kiện thực tế của gia đình quân nhân', behavior: 'Quân nhân hoặc người vợ ở nhà thường xuyên xem các video gia đình người khác đi du lịch sang trọng, chồng chiều chuộng đưa đi ăn chơi mỗi tối trên mạng xã hội, từ đó nảy sinh tâm lý tủi thân, trách móc người lính quanh năm trực chiến, đi công tác vất vả, lương chỉ đủ chi tiêu cơ bản.', solution: 'Tổ chức tốt các hoạt động giao lưu hậu phương quân đội, gọi điện hỏi thăm, gửi thư chúc mừng của đơn vị về gia đình trong các dịp lễ, kỷ niệm; giúp quân nhân và hậu phương hiểu rõ giá trị bền vững của sự hy sinh thầm lặng so với những hào nhoáng bề nổi trên mạng.' },
+
+      // NHÓM VIII (71-80)
+      { id: 71, group: 8, title: 'Lập các nhóm chat ngầm (Nhóm Zalo, Messenger kín) theo phe nhóm, đồng hương để bàn tán tiêu cực', behavior: 'Ngoài nhóm Zalo công việc chung của đơn vị, một số quân nhân tự lập các nhóm chat riêng (nhóm đồng hương, nhóm cùng đợt nhập ngũ, nhóm cùng tổ xe) để nói xấu cán bộ, bàn bạc cách đối phó với chỉ huy hoặc rủ nhau làm việc sai quy định.', solution: 'Phát huy vai trò của các hạt nhân nòng cốt (đảng viên trẻ, đoàn viên ưu tú) để nắm bắt xu hướng tư tưởng trong các nhóm nhỏ; kịp thời giải quyết tận gốc các vướng mắc trong sinh hoạt để triệt tiêu nguyên nhân hình thành bè phái ngầm.' },
+      { id: 72, group: 8, title: 'Lén ghi âm, quay phim đồng đội hoặc chỉ huy lúc đang nóng giận để lưu giữ nhằm mục đích xấu', behavior: 'Khi cán bộ nhắc nhở, phê bình với thái độ nghiêm khắc hoặc khi đồng đội có lời nói thiếu kiềm chế lúc mệt mỏi, quân nhân lén bật chế độ ghi âm, quay video trong túi áo để lưu lại làm "vũ khí" gây sức ép hoặc cắt ghép tung lên mạng khi có mâu thuẫn.', solution: 'Một mặt rèn luyện cho đội ngũ cán bộ các cấp phương pháp quản lý bộ đội chuẩn mực, tuyệt đối không quân phiệt, không văng tục trong mọi hoàn cảnh; mặt khác giáo dục nghiêm cho chiến sĩ về kỷ luật bảo mật và tình thương yêu đồng chí, đồng đội, nghiêm cấm hành vi ghi âm, ghi hình trái phép trong doanh trại.' },
+      { id: 73, group: 8, title: 'Hiểu lầm, nảy sinh bức xúc do cách nhắn tin cộc lốc, thiếu ngữ cảnh trong nhóm Zalo công việc', behavior: 'Ngôn ngữ viết trên mạng không có âm điệu; khi cấp trên nhắn tin giao việc ngắn gọn hoặc cấp dưới trả lời thiếu chủ ngữ (hoặc chỉ bấm biểu tượng "Like" thay vì nhắn "Rõ, báo cáo đồng chí"), dễ dẫn đến suy diễn là "coi thường cấp trên" hoặc "cấp trên đang cáu gắt với mình".', solution: 'Xây dựng "Quy tắc văn hóa giao tiếp số nội bộ" tại đại đội: Quy định rõ cách xưng hô, cách phản hồi khi nhận thông báo trên nhóm chung (ví dụ: nhắn rõ "Báo cáo đồng chí, tôi đã nắm được" thay vì thả biểu tượng cảm xúc tùy tiện) và không phê bình gay gắt cá nhân trên nhóm chat chung.' },
+      { id: 74, group: 8, title: 'Mâu thuẫn trong trò chơi điện tử (Game online) dẫn đến xích mích, xô xát ngoài đời thực tại đơn vị', behavior: 'Trong giờ nghỉ, các chiến sĩ cùng phòng lập đội chơi game chiến thuật hoặc bắn súng, MOBA (Liên Quân, PUBG, AoE); do một người chơi kém làm cả đội thua trận nên quay sang chửi bới, xúc phạm nhau ngay tại giường ngủ, dẫn đến ẩu đả mất đoàn kết.', solution: 'Quy định rõ văn hóa giải trí trong giờ nghỉ: Chơi game không được la hét, văng tục ảnh hưởng đến giờ nghỉ của người khác; nếu phát hiện dấu hiệu cay cú, to tiếng khi chơi game tập thể thì cán bộ tiểu đội phải yêu cầu dừng chơi ngay lập tức.' },
+      { id: 75, group: 8, title: 'Vay mượn tiền qua chuyển khoản giữa các đồng đội rồi chây ỳ, chặn số khi ra quân hoặc chuyển đơn vị', behavior: 'Lợi dụng sự tin tưởng của anh em cùng đơn vị, quân nhân hỏi vay chuyển khoản từ nhiều đồng đội trước thời điểm chuẩn bị xuất ngũ, đi học hoặc điều động sang đơn vị khác, sau đó chặn Zalo, đổi số điện thoại để quỵt nợ, gây bức xúc lớn trong đơn vị.', solution: 'Trước các đợt giải quyết xuất ngũ, thuyên chuyển công tác hoặc đi phép dài ngày, Chính trị viên phải tổ chức sinh hoạt rà soát công khai công nợ nội bộ giữa các quân nhân; yêu cầu giải quyết dứt điểm mọi khoản vay mượn cá nhân trước khi bàn giao quân số.' },
+      { id: 76, group: 8, title: 'Tâm lý "Bao che sai lầm trên mạng vì nể tình anh em" (Biết đồng đội đánh bạc, nợ App nhưng giấu hộ)', behavior: 'Chiến sĩ cùng giường, phụ xe đi cùng chuyến biết rõ đồng đội mình đang thua Tài xỉu hoặc đang bị App tín dụng đen đòi nợ nhưng vì lời năn nỉ "Anh em sống chết có nhau, đừng nói cho Chính trị viên biết" nên im lặng giấu giếm, thậm chí cho mượn tiền để bạn nạp tiếp.', solution: 'Thường xuyên lấy các ví dụ thực tế để mổ xẻ trong sinh hoạt: Sự im lặng bao che đã biến khoản nợ 3 triệu thành 100 triệu như thế nào; từ đó khẳng định việc thực hiện "Báo cáo thứ 3" (báo cáo sớm dấu hiệu bất thường của đồng đội) chính là hành động cứu đồng đội thiết thực nhất.' },
+      { id: 77, group: 8, title: 'Cô lập đồng đội trên không gian mạng (Cyber-ostracism trong tập thể nhỏ)', behavior: 'Khi có một chiến sĩ tính tình khép kín hoặc chậm chạp trong công việc, một số quân nhân khác lập nhóm chat riêng bỏ qua người đó, hoặc chụp ảnh những lúc người đó lúng túng làm ảnh chế (Meme) gửi trêu chọc nhau trong nhóm, khiến chiến sĩ kia cảm thấy bị cô lập, tự ti, trầm cảm.', solution: 'Nghiêm cấm hành vi chụp ảnh đồng đội làm ảnh chế trêu chọc; phát huy vai trò của chi đoàn và cán bộ tiểu đội trong việc gắn kết những chiến sĩ có tính cách trầm lặng vào các hoạt động tập thể thực tế.' },
+      { id: 78, group: 8, title: 'Ngại sử dụng "Hòm thư điện tử / Kênh góp ý số" của đơn vị vì sợ bị truy vết địa chỉ IP hoặc lộ danh tính', behavior: 'Đơn vị triển khai mô hình Hòm thư điện tử (quét mã QR để gửi ý kiến, tố giác tệ nạn) rất hiện đại, nhưng bộ đội vẫn e dè không dám gửi thông tin thật vì lo ngại hệ thống tự động thu thập email hoặc số điện thoại của người gửi.', solution: 'Khi thiết kế và vận hành Hòm thư điện tử (trên Google Forms, AppSheet hoặc nền tảng web nội bộ), Chính trị viên cần tắt tính năng bắt buộc thu thập địa chỉ Email và trình chiếu trực tiếp cơ chế ẩn danh 100% trước toàn đơn vị để bộ đội hoàn toàn yên tâm gửi thông tin dự báo sớm.' },
+      { id: 79, group: 8, title: 'Lợi dụng việc góp ý ẩn danh trên môi trường số để gửi thông tin sai sự thật nhằm hạ uy tín đồng đội', behavior: 'Ngược lại với sự e dè, một số cá nhân cơ hội lại lợi dụng tính năng không lưu tên của Hòm thư điện tử để liên tục gửi các đơn thư bịa đặt, vu khống cán bộ hoặc đồng đội đang trong diện quy hoạch, xét khen thưởng.', solution: 'Mọi thông tin tiếp nhận qua kênh kỹ thuật số chỉ được coi là "Nguồn tin tham khảo ban đầu"; cấp ủy, chỉ huy phải tiến hành kiểm tra, xác minh thực tế một cách khách quan, thận trọng, tuyệt đối không vội vàng quy kết khi chưa có bằng chứng xác thực.' },
+      { id: 80, group: 8, title: 'Áp lực từ "Hội chứng quá tải nhóm chat công việc" đối với đội ngũ cán bộ cơ sở, QNCN', behavior: 'Một cán bộ đại đội, trung đội hoặc nhân viên chuyên môn phải tham gia từ 15 đến 30 nhóm Zalo công việc khác nhau; điện thoại rung thông báo liên tục từ sáng sớm đến đêm khuya khiến cán bộ rơi vào trạng thái căng thẳng thần kinh (Stress số), hoặc bị trôi mất các tin nhắn chỉ đạo quan trọng.', solution: 'Quy hoạch, tinh gọn lại các nhóm trao đổi công việc trực tuyến của đơn vị; sử dụng tính năng "Ghim tin nhắn" cho các thông báo quan trọng và hạn chế tối đa việc nhắn tin vụn vặt ngoài giờ hành chính nếu không phải là tình huống trực SSCĐ hoặc nhiệm vụ đột xuất.' },
+
+      // NHÓM IX (81-90)
+      { id: 81, group: 9, title: 'Đặt mua linh kiện vũ khí tự chế (súng hơi PCP, súng bắn đạn bi), công cụ hỗ trợ, dao kiếm qua mạng', behavior: 'Quân nhân có sở thích săn bắn hoặc thích sưu tầm đồ sắc nhọn nên xem các kênh YouTube dạy lắp ráp súng hơi PCP rồi đặt mua từng bộ phận (nòng súng, bình khí nén, van, kính ngắm) được ngụy trang dưới tên gọi "linh kiện cơ khí, ống nước" gửi về gần đơn vị hoặc gửi về nhà.', solution: 'Cảnh báo rõ: Theo quy định mới của Luật Quản lý, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ, nhiều loại súng bắn khí nén và dao có tính sát thương cao đã được xếp vào danh mục vũ khí quân dụng/vũ khí cấm; việc đặt mua qua mạng sẽ bị cơ quan an ninh truy vết theo mã vận đơn và xử lý hình sự rất nghiêm.' },
+      { id: 82, group: 9, title: 'Đặt mua thuốc lá điện tử (Pod, Vape) và tinh dầu không rõ nguồn gốc có pha tẩm ma túy thế hệ mới', behavior: 'Quân nhân trẻ đặt mua các loại Pod dùng 1 lần hoặc tinh dầu châm thêm qua các hội nhóm trên mạng với giá rẻ. Nhiều loại tinh dầu này bị tội phạm pha trộn chất ma túy tổng hợp (Cỏ Mỹ, ADB-BUTINACA) không màu, không mùi đặc trưng nhưng gây ảo giác mạnh, loạn thần và dương tính với ma túy khi xét nghiệm.', solution: 'Quán triệt quy định cấm thuốc lá điện tử, thuốc lá nung nóng; kiểm tra chặt chẽ các kiện hàng giao cho bộ đội và kiểm tra đột xuất tủ cá nhân, ba lô để thu giữ triệt để các thiết bị hút thuốc lá điện tử.' },
+      { id: 83, group: 9, title: 'Đặt mua giấy khám sức khỏe giả, giấy ra viện giả, hóa đơn giả trên mạng để xin nghỉ phép hoặc thanh toán', behavior: 'Quân nhân muốn xin nghỉ phép đột xuất hoặc đi phép quá hạn sợ bị kỷ luật nên lên mạng đặt mua một tờ "Giấy ra viện" hoặc "Giấy chứng nhận nghỉ ốm" có sẵn con dấu đỏ giả của bệnh viện với giá 150.000 – 300.000 đồng để nộp cho đơn vị.', solution: 'Khi tiếp nhận giấy tờ y tế hoặc hóa đơn có dấu hiệu bất thường từ quân nhân, chỉ huy cần tra cứu mã số hồ sơ trên cổng dữ liệu Bảo hiểm xã hội/Y tế hoặc gọi điện xác minh trực tiếp với cơ sở y tế; đồng thời giáo dục để bộ đội không bước chân vào tội sử dụng giấy tờ giả.' },
+      { id: 84, group: 9, title: 'Rao bán quân trang, lương khô, vật chất hậu cần được cấp phát trên các sàn thương mại điện tử', behavior: 'Quân nhân mang giày quân nhu, quần áo dã chiến, mũ cối, thắt lưng hoặc lương khô được đơn vị cấp phát đăng bán trên Shopee, Lazada, hội nhóm đồ lính trên Facebook để lấy tiền tiêu vặt.', solution: 'Kiểm tra định kỳ số lượng, chất lượng quân trang cá nhân theo sổ cấp phát (yêu cầu ghi tên vào mặt trong quân trang); quán triệt nghiêm quy định không được mua bán, trao đổi quân trang, quân dụng dưới mọi hình thức.' },
+      { id: 85, group: 9, title: 'Đặt hàng online vô tội vạ rồi "Bom hàng", dẫn đến mâu thuẫn với nhân viên giao hàng (Shipper) tại cổng đơn vị', behavior: 'Chiến sĩ buổi tối lướt TikTok Shop, Shopee thấy quảng cáo hay thì bấm đặt hàng loạt món đồ nhưng đến khi hàng giao tới cổng doanh trại thì hết tiền hoặc đổi ý không muốn lấy nên tắt máy trốn tránh. Shipper bức xúc đứng chửi bới ở cổng đơn vị hoặc đăng bài bóc phốt lên hội nhóm địa phương: "Bộ đội đơn vị X đặt hàng rồi bom hàng".', solution: 'Giáo dục văn hóa tiêu dùng văn minh và lòng tự trọng của quân nhân: Chỉ đặt hàng khi thực sự cần thiết và đã chuẩn bị sẵn tiền thanh toán; quy định khung giờ nhận bưu phẩm cố định tại cổng đơn vị dưới sự giám sát của trực ban.' },
+      { id: 86, group: 9, title: 'Đặt mua các loại thực phẩm chức năng, thuốc tăng cơ, thuốc kích thích trôi nổi trên mạng để sử dụng', behavior: 'Quân nhân tập thể hình hoặc muốn tăng cân, giảm cân nhanh, tăng cường sinh lý nên nghe theo các video quảng cáo trên mạng đặt mua các loại bột, thuốc viên không nhãn mác về uống, dẫn đến suy thận, men gan tăng cao hoặc ngộ độc cấp tính.', solution: 'Phối hợp với Quân y đơn vị tuyên truyền về tác hại của dược phẩm giả trên mạng; yêu cầu bộ đội khi sử dụng bất kỳ loại thuốc hay thực phẩm bổ sung nào ngoài doanh trại đưa vào đều phải báo cáo và qua sự kiểm tra của Quân y đại đội.' },
+      { id: 87, group: 9, title: 'Mua sắm trả góp qua mạng (Mua trước trả sau - SPayLater, Kredivo, Thẻ tín dụng ảo) vượt quá khả năng lương', behavior: 'Các sàn thương mại điện tử hiện nay cấp hạn mức "Mua trước trả sau" từ 5 – 20 triệu đồng rất dễ dàng chỉ bằng CCCD. Quân nhân quẹt hạn mức này để mua điện thoại, đồ công nghệ, nạp thẻ cào mà quên mất mình đang mang nợ; đến kỳ sao kê bị tính phí phạt trả chậm cao ngất ngưởng và bị đưa vào danh sách nợ xấu (CIC).', solution: 'Hướng dẫn bộ đội kỹ năng quản lý tài chính cá nhân số; khuyến cáo khóa hoặc không kích hoạt các ví trả sau trên sàn thương mại điện tử nếu chưa có nguồn thu nhập ổn định.' },
+      { id: 88, group: 9, title: 'Đặt mua pháo nổ, hóa chất chế tạo pháo qua mạng vào dịp gần Tết Nguyên đán', behavior: 'Vào dịp cuối năm, quân nhân chuẩn bị về phép Tết nên lên các hội nhóm kín trên Telegram, YouTube đặt mua pháo hoa nổ lậu (pháo giàn 36 quả, pháo bi) hoặc đặt mua lưu huỳnh, bột nhôm trên sàn thương mại điện tử để mang về quê tự cuốn pháo.', solution: 'Trước Tết Nguyên đán 2 tháng, tổ chức cho 100% quân nhân ký cam kết không mua bán, vận chuyển, tàng trữ pháo nổ; kiểm tra kỹ hành lý trước khi bộ đội đi phép và cảnh báo việc cơ quan công an hiện nay đều nắm được danh sách khách hàng đặt mua tiền chất thuốc nổ qua các sàn thương mại điện tử.' },
+      { id: 89, group: 9, title: 'Tự ý mua và sử dụng các thiết bị thu phát sóng lạ, thiết bị phá sóng hoặc SIM quốc tế không đăng ký', behavior: 'Quân nhân tò mò công nghệ nên đặt mua các loại bộ đàm công suất lớn không tần số cấp phép, thiết bị dò tìm định vị hoặc các loại SIM dữ liệu quốc tế để truy cập mạng mà không qua kiểm duyệt của nhà mạng trong nước.', solution: 'Phổ biến quy định về quản lý tần số vô tuyến điện và an ninh mạng trong khu vực quân sự; nghiêm cấm mang vào doanh trại mọi thiết bị thu phát sóng không nằm trong danh mục trang bị hoặc chưa được đăng ký kiểm duyệt.' },
+      { id: 90, group: 9, title: 'Thuê các "Dịch vụ Hacker / Dịch vụ mạng" để lấy lại tiền bị lừa hoặc để tấn công tài khoản người khác', behavior: 'Sau khi bị lừa mất tiền trên mạng hoặc bị người yêu phản bội, quân nhân thấy các bài đăng "Nhận thu hồi tiền treo trên sàn lừa đảo, nhận đọc trộm tin nhắn Zalo/Facebook người khác" liền chuyển thêm từ 2 – 5 triệu đồng phí dịch vụ cho "Hacker" và kết quả là bị lừa thêm lần thứ hai.', solution: 'Khẳng định rõ với bộ đội: 100% các tài khoản quảng cáo "nhận lấy lại tiền bị lừa đảo trên mạng" chính là do chính bọn lừa đảo lập ra để vét nốt số tiền còn lại của nạn nhân; tuyệt đối không tìm đến các dịch vụ ngầm trên mạng.' },
+
+      // NHÓM X (91-100)
+      { id: 91, group: 10, title: 'Hội chứng "Nghiện Dopamine ngắn hạn" (Lướt video ngắn liên tục gây giảm khả năng tập trung trong học tập, huấn luyện)', behavior: 'Quân nhân quen với việc xem các video TikTok, Reels dài 15 – 30 giây có tiết tấu cực nhanh; đến khi vào hội trường học tập chính trị, nghe quán triệt nhiệm vụ hoặc đọc tài liệu chuyên ngành dài quá 5 phút là não bộ cảm thấy bứt rứt, buồn ngủ, không thể tập trung ghi nhớ quy trình kỹ thuật.', solution: 'Chính trị viên đổi mới phương pháp giáo dục chính trị theo hướng trực quan, chia nhỏ nội dung thành các tình huống hỏi - đáp ngắn gọn, sinh động; đồng thời khuyến khích phong trào đọc sách giấy, chơi thể thao chiều để phục hồi khả năng tập trung sâu cho bộ đội.' },
+      { id: 92, group: 10, title: 'Hội chứng "Sợ bỏ lỡ" (FOMO) và lo âu khi phải nộp điện thoại hoặc đi dã ngoại vùng lõm sóng', behavior: 'Chiến sĩ mới hoặc quân nhân trẻ khi bị thu điện thoại theo giờ quy định hoặc khi đi diễn tập ở vùng không có sóng 4G thì xuất hiện triệu chứng bồn chồn, cáu gắt, luôn có cảm giác "điện thoại đang rung trong túi", lo sợ bạn bè ở nhà nhắn tin mà mình không biết.', solution: 'Thực hiện lộ trình "cai nghiện màn hình" từng bước cho chiến sĩ mới bằng cách lấp đầy thời gian rảnh rỗi bằng các hoạt động văn hóa văn nghệ, thể dục thể thao, trò chơi quân sự tập thể sôi nổi để bộ đội tìm thấy niềm vui thực tế bên đồng đội.' },
+      { id: 93, group: 10, title: 'Lạm dụng Trí tuệ nhân tạo (AI) để làm hộ bài thu hoạch chính trị, bản tự kiểm điểm, kế hoạch cá nhân', behavior: 'Khi được giao viết bài thu hoạch nhận thức chính trị, viết bản kiểm điểm đảng viên cuối năm hoặc viết sáng kiến, quân nhân chỉ gõ câu lệnh vào công cụ AI trên điện thoại rồi chép nguyên văn ra giấy nộp mà không hề đọc hay suy ngẫm, dẫn đến hàng chục bài viết trong đại đội có cấu trúc câu chữ giống hệt nhau, sáo rỗng, xa rời chức trách thực tế.', solution: 'Khi giao viết thu hoạch hoặc kiểm điểm, Chính trị viên cần yêu cầu gắn chặt với số liệu, sự việc cụ thể của chính bản thân và đơn vị mình trong tháng/năm qua (những chi tiết mà AI không thể tự bịa ra được), kết hợp kiểm tra vấn đáp trực tiếp để đánh giá thực chất nhận thức.' },
+      { id: 94, group: 10, title: 'Mê tín dị đoan trực tuyến (Xem bói bài Tarot, xem tướng AI, mua bùa ngải, vật phẩm phong thủy giá cao trên mạng)', behavior: 'Quân nhân gặp chuyện không may trong công việc, tình cảm liền vào các phiên livestream xem bói chỉ tay, bói bài Tarot trên TikTok; bị các "thầy bói mạng" phán đang gặp hạn nặng, phải chuyển từ 1 – 5 triệu đồng để "thỉnh bùa bình an, cắt duyên âm, dâng sao giải hạn online".', solution: 'Giáo dục thế giới quan duy vật biện chứng, vạch trần chiêu trò đánh vào nỗi sợ hãi để trục lợi của các "thầy bói công nghệ"; động viên quân nhân khi gặp khó khăn phải tìm nguyên nhân chủ quan để khắc phục chứ không gửi gắm vào mê tín ảo.' },
+      { id: 95, group: 10, title: 'Hoang mang tâm lý do tự tra cứu triệu chứng bệnh lý trên mạng ("Bác sĩ Google / TikTok")', behavior: 'Chiến sĩ chỉ bị đau đầu nhẹ, nổi hạch viêm họng hoặc đau mỏi cơ do huấn luyện nhưng lại lên mạng gõ tìm triệu chứng; đọc phải các trang web câu view của phòng khám tư nhân vẽ ra bệnh ung thư, bệnh nan y, dẫn đến mất ăn mất ngủ, lo sợ mình sắp chết.', solution: 'Nhắc nhở bộ đội khi có bất kỳ dấu hiệu bất thường nào về sức khỏe phải báo cáo ngay để Quân y đơn vị trực tiếp thăm khám, chẩn đoán; cảnh báo các trang web y tế giả mạo trên mạng thường thổi phồng bệnh tật để lừa người bệnh mua thuốc đắt tiền.' },
+      { id: 96, group: 10, title: 'Khủng hoảng khi phát hiện thông tin cá nhân (CCCD, số điện thoại, ảnh mặt) của mình bị rao bán hoặc mạo danh trên mạng', behavior: 'Quân nhân phát hiện có một tài khoản Facebook khác lấy toàn bộ ảnh của mình để đi kết bạn lừa tiền người khác, hoặc tra cứu thấy số CCCD của mình bị ai đó dùng để đăng ký mã số thuế ảo, SIM rác nên vô cùng hoang mang sợ bị kỷ luật oan.', solution: 'Hướng dẫn quân nhân thực hiện ngay 3 bước tự bảo vệ: (1) Báo cáo ngay bằng văn bản với chỉ huy đại đội để ghi nhận mốc thời gian phát hiện bị mạo danh; (2) Đăng thông báo cảnh báo công khai và huy động đồng đội bấm "Báo cáo giả mạo" (Report) để đánh sập tài khoản giả; (3) Kiểm tra trên ứng dụng VNeID và ứng dụng thuế eTax Mobile để rà soát thông tin định danh.' },
+      { id: 97, group: 10, title: 'Xu hướng "Sống thu mình vào thế giới ảo", ngại giao tiếp thực tế với đồng đội trong đơn vị', behavior: 'Ngay khi hết giờ làm việc hoặc bước vào ngày nghỉ, quân nhân lập tức đeo tai nghe, nằm quay mặt vào tường nhìn màn hình điện thoại suốt nhiều giờ liền; không trò chuyện với người nằm cạnh, ngại tham gia sinh hoạt tập thể, dẫn đến sự lạnh nhạt, xa cách ngay trong cùng một tiểu đội.', solution: 'Duy trì các "Khung giờ không điện thoại" trong sinh hoạt tổ, tiểu đội (như 30 phút đọc báo tập thể, giờ sinh hoạt văn hóa ngày thứ Năm, ngày cuối tuần); phân công cán bộ tiểu đội chủ động bắt chuyện, kéo chiến sĩ vào các công việc chung.' },
+      { id: 98, group: 10, title: 'Lách quy định kiểm tra điện thoại bằng tính năng "Không gian thứ hai" (Second Space) hoặc "Thư mục bảo mật" giả dạng máy tính', behavior: 'Nhiều dòng điện thoại thông minh hiện nay có tính năng tạo 2 không gian độc lập (nhập mật khẩu 1 thì mở ra giao diện hoàn toàn sạch sẽ để trình chỉ huy kiểm tra; nhập mật khẩu 2 hoặc vân tay ngón út thì mở ra không gian ẩn chứa toàn bộ App cờ bạc, Telegram, ảnh nhạy cảm), hoặc dùng ứng dụng ngụy trang dưới hình chiếc máy tính bỏ túi (Calculator Vault).', solution: 'Nâng cao trình độ công nghệ cho đội ngũ cán bộ đại đội, trung đội; khi kiểm tra hành chính điện thoại đối với quân nhân có biểu hiện nghi vấn, không chỉ nhìn ngoài màn hình chính mà cần kiểm tra trong phần Cài đặt -> Quản lý ứng dụng (Dung lượng bộ nhớ) để xem danh sách toàn bộ ứng dụng thực tế đang chiếm dung lượng trong máy.' },
+      { id: 99, group: 10, title: 'Cán bộ tiểu đội, trung đội, trưởng xe thiếu kiến thức công nghệ nên không nhận diện được dấu hiệu vi phạm của cấp dưới', behavior: 'Cán bộ trực tiếp cùng ăn, cùng ở, cùng làm nhiệm vụ với bộ đội nhưng khi thấy chiến sĩ mở màn hình có biểu tượng xúc xắc, nến xanh đỏ, hoặc thấy chiến sĩ dùng các thuật ngữ lóng như "bú kèo, gãy cầu, nổ hũ, kéo nhóm, cày chay, nạp gói" thì lại tưởng là trò chơi giải trí bình thường nên bỏ qua không báo cáo.', solution: 'Chính trị viên định kỳ tổ chức các buổi "Bồi dưỡng kỹ năng nhận diện rủi ro số" cho đội ngũ tiểu đội trưởng, trung đội trưởng, trưởng xe, hạt nhân Tổ 3 người; cập nhật kịp thời giao diện các App cờ bạc, tín dụng đen và tiếng lóng trên mạng để đội ngũ cán bộ cơ sở không bị "mù thông tin" trước cấp dưới.' },
+      { id: 100, group: 10, title: 'Xử lý vụ việc vi phạm trên không gian mạng theo kiểu "nóng vội, thu giật điện thoại thô bạo" dẫn đến phản ứng tiêu cực tức thời', behavior: 'Khi phát hiện chiến sĩ đang lén dùng điện thoại sai quy định hoặc nghi ngờ đánh bạc, cán bộ thiếu kinh nghiệm lao vào giật phăng điện thoại, quát tháo, dọa "đuổi cổ, tước quân tịch" ngay trước mặt đông người. Quân nhân đang trong trạng thái tâm lý bất ổn vì thua tiền, bị dồn vào chân tường và mất sĩ diện trước tập thể rất dễ có hành vi chống đối manh động, bỏ chạy khỏi đơn vị hoặc tự gây thương tích.', solution: 'Quán triệt nghệ thuật xử lý tình huống tư tưởng cho toàn thể cán bộ trong đại đội: Kiên quyết về nguyên tắc nhưng phải mềm dẻo, khôn khéo về phương pháp.' }
+    ];
+
+    // ==========================================
+    // QUẢN LÝ TRẠNG THÁI (STATE & LOCALSTORAGE)
+    // ==========================================
+    let state = {
+      activeTab: 'library',
+      selectedGroup: 'all',
+      statusFilter: 'all',
+      searchQuery: '',
+      currentSituationId: 1,
+      activeFiveAnStep: 1,
+      fiveAnChecked: {},
+      screeningChecked: {},
+      fontScale: 1,
+      bookmarks: JSON.parse(localStorage.getItem('cn100_bookmarks') || '[]'),
+      mastered: JSON.parse(localStorage.getItem('cn100_mastered') || '[]'),
+      notes: JSON.parse(localStorage.getItem('cn100_notes') || '{}'),
+      isSpeaking: false,
+      // Quiz & Flashcard
+      quizQuestions: [],
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswered: false,
+      fcList: [...SITUATIONS],
+      fcIndex: 0,
+      fcFlipped: false
+    };
+
+    // Hàm bỏ dấu tiếng Việt để tìm kiếm không dấu cực nhanh
+    function removeAccents(str) {
+      return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+    }
+
+    // Toast thông báo thay cho alert()
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-red-700 text-white border-red-800'
+        : type === 'info'
+        ? 'bg-slate-800 text-white border-slate-700'
+        : 'bg-army-700 text-white border-army-800';
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all duration-300 translate-y-2 opacity-0 ${colors}`;
+      el.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 shrink-0"></i><span>${msg}</span>`;
+      container.appendChild(el);
+      lucide.createIcons();
+      requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    // Copy clipboard an toàn trong iFrame
+    function copyTextToClipboard(text, successMsg = 'Đã sao chép vào bộ nhớ tạm!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Không thể sao chép tự động, vui lòng thử lại.', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==========================================
+    // ĐIỀU HƯỚNG & TIỆN ÍCH HEADER
+    // ==========================================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.className = isActive
+          ? 'nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-army-700 text-white shadow-sm'
+          : 'nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('cn100_dark', isDark ? '1' : '0');
+    }
+
+    function adjustFontSize(delta) {
+      state.fontScale = Math.min(1.3, Math.max(0.85, +(state.fontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty('--font-scale', state.fontScale);
+      showToast(`Cỡ chữ: ${Math.round(state.fontScale * 100)}%`, 'info');
+    }
+
+    function openRandomSituation() {
+      const rand = SITUATIONS[Math.floor(Math.random() * SITUATIONS.length)];
+      openModal(rand.id);
+      showToast(`Đã bốc thăm ngẫu nhiên: Tình huống ${String(rand.id).padStart(2, '0')}`, 'info');
+    }
+
+    // ==========================================
+    // TAB 1: THƯ VIỆN 100 TÌNH HUỐNG
+    // ==========================================
+    function updateStats() {
+      const mCount = state.mastered.length;
+      document.getElementById('stat-mastered').textContent = mCount;
+      document.getElementById('stat-progress-bar').style.width = `${mCount}%`;
+      document.getElementById('stat-bookmarked').textContent = state.bookmarks.length;
+    }
+
+    function renderGroupFilters() {
+      const container = document.getElementById('group-filters');
+      let html = `<button onclick="setGroupFilter('all')" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition border ${state.selectedGroup === 'all' ? 'bg-army-700 text-white border-army-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-army-600'}">Tất cả 10 Nhóm</button>`;
+      GROUPS.forEach(g => {
+        const active = state.selectedGroup === g.id;
+        html += `<button onclick="setGroupFilter(${g.id})" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition border ${active ? 'bg-army-700 text-white border-army-700' : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-army-600'}">Nhóm ${g.roman}: ${g.short}</button>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function setGroupFilter(groupId) {
+      state.selectedGroup = groupId;
+      renderGroupFilters();
+      renderSituations();
+    }
+
+    function setStatusFilter(status) {
+      state.statusFilter = status;
+      document.querySelectorAll('.status-btn').forEach(btn => {
+        const active = btn.dataset.status === status;
+        btn.className = active
+          ? 'status-btn px-3 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap border transition flex items-center gap-1 bg-army-700 text-white border-army-700'
+          : 'status-btn px-3 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap border transition flex items-center gap-1 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100';
+      });
+      renderSituations();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      state.searchQuery = '';
+      document.getElementById('clear-search').classList.add('hidden');
+      renderSituations();
+    }
+
+    function getFilteredSituations() {
+      const q = removeAccents(state.searchQuery.trim());
+      return SITUATIONS.filter(s => {
+        if (state.selectedGroup !== 'all' && s.group !== state.selectedGroup) return false;
+        if (state.statusFilter === 'bookmarked' && !state.bookmarks.includes(s.id)) return false;
+        if (state.statusFilter === 'mastered' && !state.mastered.includes(s.id)) return false;
+        if (state.statusFilter === 'unmastered' && state.mastered.includes(s.id)) return false;
+        if (state.statusFilter === 'urgent' && !URGENT_IDS.includes(s.id)) return false;
+        if (q) {
+          const numStr = String(s.id).padStart(2, '0');
+          const haystack = removeAccents(`${numStr} ${s.id} ${s.title} ${s.behavior} ${s.solution}`);
+          return haystack.includes(q);
+        }
+        return true;
+      });
+    }
+
+    function renderSituations() {
+      const list = getFilteredSituations();
+      document.getElementById('result-count').textContent = `Hiển thị ${list.length} / 100 tình huống`;
+      const grid = document.getElementById('situations-grid');
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-14 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <i data-lucide="search-x" class="w-10 h-10 text-slate-400 mx-auto mb-2"></i>
+          <p class="font-bold text-slate-600 dark:text-slate-300">Không tìm thấy tình huống phù hợp</p>
+          <p class="text-xs text-slate-400 mt-1">Thử đổi từ khóa hoặc đặt lại bộ lọc.</p>
+        </div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      grid.innerHTML = list.map(s => {
+        const grp = GROUPS.find(g => g.id === s.group);
+        const isBookmarked = state.bookmarks.includes(s.id);
+        const isMastered = state.mastered.includes(s.id);
+        const isUrgent = URGENT_IDS.includes(s.id);
+        const num = String(s.id).padStart(2, '0');
+        return `
+          <article onclick="openModal(${s.id})" class="group cursor-pointer bg-white dark:bg-slate-900 rounded-2xl p-4 border ${isUrgent ? 'border-red-200 dark:border-red-900/60' : 'border-slate-200 dark:border-slate-800'} hover:border-army-600 dark:hover:border-emerald-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-army-700 text-star-400 font-black text-xs">TH ${num}</span>
+                  <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-semibold">Nhóm ${grp.roman}</span>
+                  ${isUrgent ? '<span class="px-2 py-0.5 rounded-lg bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 text-[10px] font-bold">Khẩn cấp</span>' : ''}
+                </div>
+                <div class="flex items-center gap-1">
+                  ${isMastered ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>' : ''}
+                  ${isBookmarked ? '<i data-lucide="bookmark" class="w-4 h-4 text-amber-500 fill-amber-500"></i>' : ''}
+                </div>
+              </div>
+              <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white group-hover:text-army-700 dark:group-hover:text-emerald-400 leading-snug line-clamp-2 transition">${s.title}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 line-clamp-3 leading-relaxed">${s.behavior}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-army-700 dark:text-emerald-400">
+              <span>Xem chi tiết & xử trí</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </div>
+          </article>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // ==========================================
+    // MODAL CHI TIẾT, TTS, ZALO & SLIDE MODE
+    // ==========================================
+    function openModal(id) {
+      stopSpeech();
+      state.currentSituationId = id;
+      const s = SITUATIONS.find(x => x.id === id);
+      const grp = GROUPS.find(g => g.id === s.group);
+
+      document.getElementById('modal-num').textContent = `TÌNH HUỐNG ${String(s.id).padStart(2, '0')}`;
+      document.getElementById('modal-group').textContent = grp.title;
+      document.getElementById('modal-title').textContent = s.title;
+      document.getElementById('modal-behavior').textContent = s.behavior;
+      document.getElementById('modal-solution').textContent = s.solution;
+      document.getElementById('modal-note').value = state.notes[id] || '';
+
+      updateModalButtons();
+      document.getElementById('situation-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      stopSpeech();
+      document.getElementById('situation-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function navigateModal(dir) {
+      let nextId = state.currentSituationId + dir;
+      if (nextId < 1) nextId = 100;
+      if (nextId > 100) nextId = 1;
+      openModal(nextId);
+    }
+
+    function updateModalButtons() {
+      const id = state.currentSituationId;
+      const isB = state.bookmarks.includes(id);
+      const isM = state.mastered.includes(id);
+
+      const btnB = document.getElementById('btn-modal-bookmark');
+      btnB.className = isB
+        ? 'px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition bg-amber-100 border-amber-400 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300'
+        : 'px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700';
+      btnB.querySelector('span').textContent = isB ? 'Đã lưu' : 'Lưu';
+
+      const btnM = document.getElementById('btn-modal-mastered');
+      btnM.className = isM
+        ? 'px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition bg-emerald-100 border-emerald-500 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300'
+        : 'px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700';
+      btnM.querySelector('span').textContent = isM ? 'Đã quán triệt ✓' : 'Đánh dấu đã quán triệt';
+    }
+
+    function toggleBookmarkCurrent() {
+      const id = state.currentSituationId;
+      if (state.bookmarks.includes(id)) {
+        state.bookmarks = state.bookmarks.filter(x => x !== id);
+        showToast('Đã bỏ lưu tình huống', 'info');
+      } else {
+        state.bookmarks.push(id);
+        showToast('Đã lưu vào mục Bookmark');
+      }
+      localStorage.setItem('cn100_bookmarks', JSON.stringify(state.bookmarks));
+      updateModalButtons();
+      updateStats();
+      renderSituations();
+    }
+
+    function toggleMasteredCurrent() {
+      const id = state.currentSituationId;
+      if (state.mastered.includes(id)) {
+        state.mastered = state.mastered.filter(x => x !== id);
+      } else {
+        state.mastered.push(id);
+        showToast('Đã đánh dấu hoàn thành quán triệt!');
+      }
+      localStorage.setItem('cn100_mastered', JSON.stringify(state.mastered));
+      updateModalButtons();
+      updateStats();
+      renderSituations();
+    }
+
+    function saveNoteCurrent() {
+      const id = state.currentSituationId;
+      state.notes[id] = document.getElementById('modal-note').value;
+      localStorage.setItem('cn100_notes', JSON.stringify(state.notes));
+    }
+
+    function copyForZalo() {
+      const s = SITUATIONS.find(x => x.id === state.currentSituationId);
+      const grp = GROUPS.find(g => g.id === s.group);
+      const text = `🛡️ CẨM NANG 100 TÌNH HUỐNG TƯ TƯỞNG SỐ\n📌 TÌNH HUỐNG ${String(s.id).padStart(2, '0')}: ${s.title}\n📂 (${grp.title})\n\n⚠️ Biểu hiện & tâm lý:\n${s.behavior}\n\n✅ Dự báo & xử trí:\n${s.solution}\n\n★ Thực hiện nghiêm Mô hình "5 Không - 3 Báo cáo"!`;
+      copyTextToClipboard(text, 'Đã sao chép định dạng đẹp để dán vào Zalo!');
+    }
+
+    // Text-to-Speech tiếng Việt
+    function toggleSpeech() {
+      if (!('speechSynthesis' in window)) {
+        showToast('Trình duyệt không hỗ trợ đọc giọng nói.', 'error');
+        return;
+      }
+      if (state.isSpeaking) {
+        stopSpeech();
+        return;
+      }
+      const s = SITUATIONS.find(x => x.id === state.currentSituationId);
+      const utter = new SpeechSynthesisUtterance(`Tình huống số ${s.id}. ${s.title}. Biểu hiện và tâm lý: ${s.behavior}. Dự báo và xử trí: ${s.solution}`);
+      utter.lang = 'vi-VN';
+      utter.rate = 1.0;
+      utter.onend = () => stopSpeech();
+      utter.onerror = () => stopSpeech();
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utter);
+      state.isSpeaking = true;
+      document.getElementById('btn-tts').querySelector('span').textContent = 'Dừng đọc';
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      state.isSpeaking = false;
+      const btn = document.getElementById('btn-tts');
+      if (btn) btn.querySelector('span').textContent = 'Đọc giọng nói';
+    }
+
+    // Chế độ Trình chiếu Slide Mode
+    function openSlideMode() {
+      renderSlideContent();
+      document.getElementById('slide-overlay').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeSlideMode() {
+      document.getElementById('slide-overlay').classList.add('hidden');
+    }
+
+    function renderSlideContent() {
+      const s = SITUATIONS.find(x => x.id === state.currentSituationId);
+      const grp = GROUPS.find(g => g.id === s.group);
+      document.getElementById('slide-num').textContent = `TÌNH HUỐNG ${String(s.id).padStart(2, '0')}`;
+      document.getElementById('slide-group').textContent = grp.title;
+      document.getElementById('slide-title').textContent = s.title;
+      document.getElementById('slide-behavior').textContent = s.behavior;
+      document.getElementById('slide-solution').textContent = s.solution;
+    }
+
+    function navigateSlide(dir) {
+      let nextId = state.currentSituationId + dir;
+      if (nextId < 1) nextId = 100;
+      if (nextId > 100) nextId = 1;
+      state.currentSituationId = nextId;
+      renderSlideContent();
+    }
+
+    function askAIAboutCurrent() {
+      const s = SITUATIONS.find(x => x.id === state.currentSituationId);
+      closeModal();
+      switchTab('ai');
+      const prompt = `Hãy tư vấn chi tiết thêm cách tiếp cận, trò chuyện và xử trí thực tế đối với Tình huống ${String(s.id).padStart(2, '0')}: "${s.title}"`;
+      document.getElementById('ai-input').value = prompt;
+      document.getElementById('ai-input').focus();
+    }
+
+    // ==========================================
+    // TAB 2: SÀNG LỌC NGUY CƠ (PHỤ LỤC II)
+    // ==========================================
+    function renderScreening() {
+      const container = document.getElementById('screening-checklist');
+      container.innerHTML = SCREENING_GROUPS.map(g => `
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4 space-y-3">
+          <h3 class="font-bold text-sm sm:text-base text-army-700 dark:text-emerald-400">${g.name}</h3>
+          <div class="space-y-2">
+            ${g.items.map(item => `
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-army-600 transition">
+                <input type="checkbox" ${state.screeningChecked[item.id] ? 'checked' : ''} onchange="toggleScreeningItem('${item.id}')" class="mt-0.5 w-4 h-4 accent-army-700 rounded" />
+                <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${item.text}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      evaluateRisk();
+    }
+
+    function toggleScreeningItem(itemId) {
+      state.screeningChecked[itemId] = !state.screeningChecked[itemId];
+      evaluateRisk();
+    }
+
+    function resetScreening() {
+      state.screeningChecked = {};
+      renderScreening();
+      showToast('Đã đặt lại bảng kiểm sàng lọc', 'info');
+    }
+
+    function evaluateRisk() {
+      let score = 0;
+      let count = 0;
+      let forecasts = [];
+      let relatedIds = new Set();
+
+      SCREENING_GROUPS.forEach(g => {
+        let groupHit = false;
+        g.items.forEach(item => {
+          if (state.screeningChecked[item.id]) {
+            score += item.weight;
+            count++;
+            groupHit = true;
+          }
+        });
+        if (groupHit) {
+          forecasts.push(g.forecast);
+          g.related.forEach(id => relatedIds.add(id));
+        }
+      });
+
+      const panel = document.getElementById('risk-panel');
+      const badge = document.getElementById('risk-badge');
+      const desc = document.getElementById('risk-desc');
+      document.getElementById('risk-count').textContent = `${count} dấu hiệu`;
+
+      if (score === 0) {
+        panel.className = 'sticky top-32 rounded-2xl p-5 border-2 border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 transition-all space-y-4';
+        badge.className = 'text-xl font-black text-emerald-700 dark:text-emerald-400 flex items-center gap-2';
+        badge.innerHTML = '<i data-lucide="check-circle-2" class="w-6 h-6"></i> MỨC XANH: ỔN ĐỊNH';
+        desc.textContent = 'Chưa ghi nhận dấu hiệu bất thường. Tiếp tục duy trì tốt công tác giáo dục, quán triệt và nắm bắt tư tưởng thường xuyên.';
+      } else if (score <= 3) {
+        panel.className = 'sticky top-32 rounded-2xl p-5 border-2 border-amber-300 dark:border-amber-700 bg-amber-50/80 dark:bg-amber-950/30 transition-all space-y-4';
+        badge.className = 'text-xl font-black text-amber-700 dark:text-amber-400 flex items-center gap-2';
+        badge.innerHTML = '<i data-lucide="alert-triangle" class="w-6 h-6"></i> MỨC VÀNG: CẦN GẶP GỠ NẮM BẮT';
+        desc.textContent = 'Đã xuất hiện biểu hiện ban đầu. Chính trị viên và cán bộ trung đội cần gặp gỡ riêng, trò chuyện chân thành để kiểm chứng nguyên nhân và nhắc nhở kịp thời.';
+      } else if (score <= 7) {
+        panel.className = 'sticky top-32 rounded-2xl p-5 border-2 border-orange-400 dark:border-orange-700 bg-orange-50/80 dark:bg-orange-950/30 transition-all space-y-4';
+        badge.className = 'text-xl font-black text-orange-700 dark:text-orange-400 flex items-center gap-2';
+        badge.innerHTML = '<i data-lucide="flame" class="w-6 h-6"></i> MỨC CAM: NGUY CƠ CAO';
+        desc.textContent = 'Nguy cơ cao quân nhân đang vướng vào cờ bạc mạng, tín dụng đen hoặc bị thao túng. Cần kiểm tra hành chính, đối chiếu thông tin gia đình và can thiệp ngay.';
+      } else {
+        panel.className = 'sticky top-32 rounded-2xl p-5 border-2 border-red-500 bg-red-50 dark:bg-red-950/40 transition-all space-y-4';
+        badge.className = 'text-xl font-black text-red-700 dark:text-red-400 flex items-center gap-2 animate-pulse';
+        badge.innerHTML = '<i data-lucide="siren" class="w-6 h-6"></i> MỨC ĐỎ: BÁO ĐỘNG KHẨN CẤP';
+        desc.textContent = 'CẢNH BÁO ĐỎ! Cần lập tức kích hoạt Quy trình "5 Chữ An", ưu tiên số 1 là bảo đảm an toàn tính mạng tuyệt đối (rút gác có súng, đình chỉ lái xe, cử kèm 24/24).';
+      }
+
+      const fBox = document.getElementById('risk-forecasts');
+      const rBox = document.getElementById('risk-related');
+      if (forecasts.length) {
+        fBox.classList.remove('hidden');
+        document.getElementById('risk-forecast-list').innerHTML = forecasts.map(f => `<li>${f}</li>`).join('');
+        rBox.classList.remove('hidden');
+        document.getElementById('risk-related-pills').innerHTML = Array.from(relatedIds).sort((a,b)=>a-b).map(id =>
+          `<button onclick="openModal(${id})" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 hover:border-army-600 text-xs font-bold transition">TH ${String(id).padStart(2,'0')}</button>`
+        ).join('');
+      } else {
+        fBox.classList.add('hidden');
+        rBox.classList.add('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    // ==========================================
+    // TAB 3: QUY TRÌNH "5 CHỮ AN" (PHỤ LỤC III)
+    // ==========================================
+    function renderFiveAn() {
+      const stepper = document.getElementById('five-an-stepper');
+      stepper.innerHTML = FIVE_AN_STEPS.map(s => {
+        const active = state.activeFiveAnStep === s.step;
+        return `
+          <button onclick="selectFiveAnStep(${s.step})" class="p-3.5 rounded-2xl border-2 text-left transition-all ${active ? 'border-army-700 bg-army-700 text-white shadow-md scale-[1.02]' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-army-600'}">
+            <div class="text-[11px] font-bold uppercase ${active ? 'text-star-400' : 'text-slate-400'}">Bước ${s.step}</div>
+            <div class="text-base font-black mt-0.5">${s.code}</div>
+            <div class="text-[11px] mt-1 ${active ? 'text-emerald-100' : 'text-slate-500 dark:text-slate-400'} line-clamp-1">${s.subtitle}</div>
+          </button>
+        `;
+      }).join('');
+
+      const cur = FIVE_AN_STEPS.find(x => x.step === state.activeFiveAnStep);
+      document.getElementById('five-an-detail').innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-lg ${cur.color} text-white text-xs font-bold">BƯỚC ${cur.step}: ${cur.code}</span>
+            <h3 class="text-lg font-extrabold mt-2">${cur.subtitle}</h3>
+          </div>
+        </div>
+        <div class="space-y-2.5">
+          ${cur.tasks.map((t, idx) => {
+            const key = `an_${cur.step}_${idx}`;
+            return `
+              <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-army-600 transition">
+                <input type="checkbox" ${state.fiveAnChecked[key] ? 'checked' : ''} onchange="toggleFiveAnTask('${key}')" class="mt-1 w-4 h-4 accent-army-700 rounded" />
+                <span class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${t}</span>
+              </label>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function selectFiveAnStep(step) {
+      state.activeFiveAnStep = step;
+      renderFiveAn();
+    }
+
+    function toggleFiveAnTask(key) {
+      state.fiveAnChecked[key] = !state.fiveAnChecked[key];
+    }
+
+    function buildFiveAnReportText() {
+      const alias = document.getElementById('report-alias').value.trim() || '(Chưa nhập mật danh)';
+      const time = document.getElementById('report-time').value || new Date().toLocaleString('vi-VN');
+      const sit = document.getElementById('report-sit').value.trim() || '(Chưa xác định)';
+      const notes = document.getElementById('report-notes').value.trim() || '(Không có ghi chú thêm)';
+
+      let stepsText = '';
+      FIVE_AN_STEPS.forEach(s => {
+        stepsText += `\n[Bước ${s.step}: ${s.code}]\n`;
+        s.tasks.forEach((t, idx) => {
+          const checked = state.fiveAnChecked[`an_${s.step}_${idx}`] ? '[✓]' : '[ ]';
+          stepsText += `  ${checked} ${t}\n`;
+        });
+      });
+
+      return `PHIẾU THEO DÕI XỬ TRÍ TÌNH HUỐNG TƯ TƯỞNG SỐ ("5 CHỮ AN")\n--------------------------------------------------\n• Mật danh/Ký hiệu: ${alias}\n• Thời điểm: ${time}\n• Tình huống liên quan: ${sit}\n• Tiến độ thực hiện:${stepsText}\n• Diễn biến & biện pháp bổ sung:\n${notes}`;
+    }
+
+    function copyFiveAnReport() {
+      copyTextToClipboard(buildFiveAnReportText(), 'Đã sao chép Phiếu theo dõi xử trí!');
+    }
+
+    function printFiveAnReport() {
+      const area = document.getElementById('print-area');
+      area.innerHTML = `<pre style="font-family: Inter, sans-serif; white-space: pre-wrap; font-size: 13px; line-height: 1.6;">${buildFiveAnReportText()}</pre>`;
+      area.classList.remove('hidden');
+      window.print();
+      area.classList.add('hidden');
+    }
+
+    // ==========================================
+    // TAB 4: ÁP PHÍCH 5 KHÔNG - 3 BÁO CÁO
+    // ==========================================
+    function renderPosterAndDocs() {
+      document.getElementById('poster-5khong').innerHTML = MODEL_5_KHONG.map((item, i) => `
+        <li class="flex items-start gap-3 bg-white dark:bg-slate-900 p-3 rounded-xl border border-red-100 dark:border-red-900/40 shadow-sm">
+          <span class="w-6 h-6 rounded-full bg-flag-700 text-white font-black text-xs flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+          <span class="text-slate-800 dark:text-slate-100 font-medium">${item}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('poster-3baocao').innerHTML = MODEL_3_BAOCAO.map((item, i) => `
+        <li class="flex items-start gap-3 bg-white dark:bg-slate-900 p-3 rounded-xl border border-emerald-100 dark:border-emerald-900/40 shadow-sm">
+          <span class="w-6 h-6 rounded-full bg-army-700 text-star-400 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+          <span class="text-slate-800 dark:text-slate-100 font-medium">${item}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('preface-content').innerHTML = PREFACE_PARAGRAPHS.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('conclusion-content').innerHTML = CONCLUSION_LESSONS.map(l => `
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="font-bold text-slate-900 dark:text-white mb-1">${l.title}</div>
+          <p class="text-xs sm:text-sm">${l.text}</p>
+        </div>
+      `).join('');
+    }
+
+    function printPoster() {
+      const area = document.getElementById('print-area');
+      area.innerHTML = document.getElementById('poster-content').outerHTML;
+      area.classList.remove('hidden');
+      window.print();
+      area.classList.add('hidden');
+    }
+
+    function openPosterFullscreen() {
+      const el = document.getElementById('poster-content');
+      if (el.requestFullscreen) el.requestFullscreen();
+      else showToast('Trình duyệt không hỗ trợ toàn màn hình trực tiếp.', 'info');
+    }
+
+    // ==========================================
+    // TAB 5: TRẮC NGHIỆM & THẺ LẬT (FLASHCARDS)
+    // ==========================================
+    function populateQuizSelects() {
+      const opts = '<option value="all">Ngẫu nhiên toàn bộ 100 tình huống</option>' +
+        GROUPS.map(g => `<option value="${g.id}">Nhóm ${g.roman}: ${g.short}</option>`).join('');
+      document.getElementById('quiz-group-select').innerHTML = opts;
+      document.getElementById('fc-group-select').innerHTML = opts;
+    }
+
+    function switchQuizMode(mode) {
+      const isQuiz = mode === 'quiz';
+      document.getElementById('quiz-section').classList.toggle('hidden', !isQuiz);
+      document.getElementById('flashcard-section').classList.toggle('hidden', isQuiz);
+      document.getElementById('mode-btn-quiz').className = isQuiz
+        ? 'px-4 py-2 rounded-lg text-xs font-bold transition bg-white dark:bg-slate-700 shadow-sm text-army-700 dark:text-white'
+        : 'px-4 py-2 rounded-lg text-xs font-bold transition text-slate-500';
+      document.getElementById('mode-btn-flashcard').className = !isQuiz
+        ? 'px-4 py-2 rounded-lg text-xs font-bold transition bg-white dark:bg-slate-700 shadow-sm text-army-700 dark:text-white'
+        : 'px-4 py-2 rounded-lg text-xs font-bold transition text-slate-500';
+      if (!isQuiz) initFlashcards();
+    }
+
+    function startQuiz() {
+      const grpVal = document.getElementById('quiz-group-select').value;
+      const pool = grpVal === 'all' ? [...SITUATIONS] : SITUATIONS.filter(s => s.group === Number(grpVal));
+      const shuffled = pool.sort(() => Math.random() - 0.5).slice(0, Math.min(10, pool.length));
+
+      state.quizQuestions = shuffled.map(q => {
+        const distractors = SITUATIONS.filter(x => x.id !== q.id).sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.solution);
+        const options = [q.solution, ...distractors].sort(() => Math.random() - 0.5);
+        return { situation: q, options, correct: q.solution };
+      });
+      state.quizIndex = 0;
+      state.quizScore = 0;
+      state.quizAnswered = false;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const container = document.getElementById('quiz-container');
+      if (state.quizIndex >= state.quizQuestions.length) {
+        const pct = Math.round((state.quizScore / state.quizQuestions.length) * 100);
+        const rank = pct >= 90 ? 'XUẤT SẮC 🏆' : pct >= 70 ? 'GIỎI 🎖️' : pct >= 50 ? 'KHÁ 👍' : 'CẦN ÔN LUYỆN THÊM 📚';
+        container.innerHTML = `
+          <div class="text-center py-10 space-y-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <div class="text-4xl font-black text-army-700 dark:text-emerald-400">${state.quizScore} / ${state.quizQuestions.length} câu đúng (${pct}%)</div>
+            <div class="inline-block px-4 py-1.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 font-black text-sm">Xếp loại: ${rank}</div>
+            <div>
+              <button onclick="startQuiz()" class="mt-2 px-6 py-3 rounded-xl bg-army-700 hover:bg-army-800 text-white font-bold text-sm transition">Làm bài kiểm tra mới</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const item = state.quizQuestions[state.quizIndex];
+      const s = item.situation;
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>Câu hỏi ${state.quizIndex + 1} / ${state.quizQuestions.length}</span>
+            <span>Điểm hiện tại: ${state.quizScore}</span>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+            <span class="px-2.5 py-0.5 rounded-lg bg-army-700 text-star-400 text-xs font-black">Tình huống ${String(s.id).padStart(2, '0')}</span>
+            <h3 class="text-base sm:text-lg font-extrabold">${s.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"><strong>Biểu hiện:</strong> ${s.behavior}</p>
+          </div>
+          <div class="text-xs font-bold uppercase text-slate-500">Chọn phương án dự báo và xử trí chính xác nhất:</div>
+          <div id="quiz-options" class="space-y-2.5">
+            ${item.options.map((opt, idx) => `
+              <button onclick="selectQuizOption(${idx})" class="quiz-opt w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-army-600 text-xs sm:text-sm leading-relaxed transition">
+                <span class="font-black text-army-700 dark:text-emerald-400 mr-2">${String.fromCharCode(65 + idx)}.</span>${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="quiz-next-wrap" class="hidden flex justify-end pt-2">
+            <button onclick="nextQuizQuestion()" class="px-6 py-2.5 rounded-xl bg-army-700 hover:bg-army-800 text-white font-bold text-sm transition">Câu tiếp theo →</button>
+          </div>
+        </div>`;
+    }
+
+    function selectQuizOption(idx) {
+      if (state.quizAnswered) return;
+      state.quizAnswered = true;
+      const item = state.quizQuestions[state.quizIndex];
+      const buttons = document.querySelectorAll('.quiz-opt');
+
+      buttons.forEach((btn, i) => {
+        const isCorrect = item.options[i] === item.correct;
+        if (isCorrect) {
+          btn.classList.add('!bg-emerald-50', 'dark:!bg-emerald-950/50', '!border-emerald-500', 'font-semibold');
+        } else if (i === idx) {
+          btn.classList.add('!bg-red-50', 'dark:!bg-red-950/50', '!border-red-500');
+        }
+      });
+
+      if (item.options[idx] === item.correct) {
+        state.quizScore++;
+        showToast('Chính xác! Xử trí đúng nguyên tắc cẩm nang.');
+      } else {
+        showToast('Chưa chính xác! Hãy xem đáp án màu xanh.', 'error');
+      }
+      document.getElementById('quiz-next-wrap').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      state.quizIndex++;
+      state.quizAnswered = false;
+      renderQuizQuestion();
+    }
+
+    // Flashcards
+    function initFlashcards() {
+      const grpVal = document.getElementById('fc-group-select').value;
+      state.fcList = grpVal === 'all' ? [...SITUATIONS] : SITUATIONS.filter(s => s.group === Number(grpVal));
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      state.fcList.sort(() => Math.random() - 0.5);
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      renderFlashcard();
+      showToast('Đã trộn ngẫu nhiên bộ thẻ!', 'info');
+    }
+
+    function renderFlashcard() {
+      const s = state.fcList[state.fcIndex];
+      document.getElementById('fc-counter').textContent = `${state.fcIndex + 1} / ${state.fcList.length}`;
+      document.getElementById('fc-badge').textContent = `Tình huống ${String(s.id).padStart(2, '0')}`;
+      document.getElementById('fc-front-title').textContent = s.title;
+      document.getElementById('fc-front-desc').textContent = s.behavior;
+      document.getElementById('fc-back-solution').textContent = s.solution;
+      document.getElementById('flashcard-inner').classList.toggle('rotate-y-180', state.fcFlipped);
+    }
+
+    function flipCard() {
+      state.fcFlipped = !state.fcFlipped;
+      document.getElementById('flashcard-inner').classList.toggle('rotate-y-180', state.fcFlipped);
+    }
+
+    function nextFlashcard() {
+      state.fcIndex = (state.fcIndex + 1) % state.fcList.length;
+      state.fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      state.fcIndex = (state.fcIndex - 1 + state.fcList.length) % state.fcList.length;
+      state.fcFlipped = false;
+      renderFlashcard();
+    }
+
+    // ==========================================
+    // TAB 6: TRỢ LÝ AI TƯ TƯỞNG SỐ (GEMINI API)
+    // ==========================================
+    const AI_SYSTEM_PROMPT = `Bạn là Trợ lý chuyên môn Công tác Đảng, công tác chính trị số của Quân đội nhân dân Việt Nam, am hiểu sâu sắc cuốn "Cẩm nang 100 tình huống tư tưởng số" (gồm 10 nhóm từ tình huống 01 đến 100), Mô hình hành động "5 Không - 3 Báo cáo", Bảng chỉ dấu nhận diện sớm và Quy trình xử trí 5 bước "5 Chữ An" (An toàn - An tâm - An ninh - An dân - An định).
+Hãy trả lời ngắn gọn, thực tế, chuẩn mực tác phong quân đội, có cấu trúc gạch đầu dòng rõ ràng, dễ áp dụng ngay tại đơn vị cơ sở (đại đội, trung đội). Luôn nhắc nhẹ nguyên tắc bảo mật nếu cần.`;
+
+    function appendAIMessage(role, htmlContent) {
+      const box = document.getElementById('ai-messages');
+      const isUser = role === 'user';
+      const div = document.createElement('div');
+      div.className = isUser ? 'flex justify-end' : 'flex gap-3 max-w-3xl';
+      div.innerHTML = isUser
+        ? `<div class="bg-army-700 text-white p-3.5 rounded-2xl rounded-tr-none text-sm max-w-xl shadow-sm leading-relaxed">${htmlContent}</div>`
+        : `<div class="w-8 h-8 rounded-full bg-army-700 text-star-400 flex items-center justify-center shrink-0 mt-1"><i data-lucide="bot" class="w-4 h-4"></i></div>
+           <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl rounded-tl-none border border-slate-200 dark:border-slate-700 shadow-sm text-sm leading-relaxed space-y-2">${htmlContent}</div>`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      lucide.createIcons();
+      return div;
+    }
+
+    function formatMarkdownSimple(text) {
+      return text
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+    }
+
+    function sendQuickPrompt(text) {
+      document.getElementById('ai-input').value = text;
+      handleAISubmit(new Event('submit'));
+    }
+
+    function clearAIChat() {
+      document.getElementById('ai-messages').innerHTML = '';
+      appendAIMessage('assistant', 'Đã làm mới cuộc trò chuyện. Đồng chí cần tôi hỗ trợ nội dung nào trong Cẩm nang 100 tình huống tư tưởng số?');
+    }
+
+    async function callGeminiWithBackoff(userQuery) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        systemInstruction: { parts: [{ text: AI_SYSTEM_PROMPT }] }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let i = 0; i <= delays.length; i++) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return text;
+          throw new Error('Empty response');
+        } catch (err) {
+          if (i < delays.length) {
+            await new Promise(r => setTimeout(r, delays[i]));
+          } else {
+            throw err;
+          }
+        }
+      }
+    }
+
+    async function handleAISubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('ai-input');
+      const query = input.value.trim();
+      if (!query) return;
+
+      input.value = '';
+      appendAIMessage('user', formatMarkdownSimple(query));
+      const loadingEl = appendAIMessage('assistant', '<span class="inline-flex items-center gap-2 text-slate-500"><i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Đang phân tích theo Cẩm nang 100 tình huống...</span>');
+
+      try {
+        const reply = await callGeminiWithBackoff(query);
+        loadingEl.querySelector('div:last-child').innerHTML = formatMarkdownSimple(reply);
+      } catch (err) {
+        loadingEl.querySelector('div:last-child').innerHTML = '<span class="text-red-600 dark:text-red-400">Hiện không thể kết nối máy chủ AI. Đồng chí vui lòng thử lại sau ít phút hoặc tra cứu trực tiếp tại Thư viện 100 tình huống.</span>';
+      }
+      document.getElementById('ai-messages').scrollTop = document.getElementById('ai-messages').scrollHeight;
+    }
+
+    // ==========================================
+    // KHỞI TẠO ỨNG DỤNG
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('cn100_dark') === '1') {
+        document.documentElement.classList.add('dark');
+      }
+
+      // Tìm kiếm tức thì
+      const searchInput = document.getElementById('search-input');
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        document.getElementById('clear-search').classList.toggle('hidden', !state.searchQuery);
+        renderSituations();
+      });
+
+      // Phím tắt cho Slide Mode & Modal
+      document.addEventListener('keydown', (e) => {
+        const slideOpen = !document.getElementById('slide-overlay').classList.contains('hidden');
+        if (slideOpen) {
+          if (e.key === 'Escape') closeSlideMode();
+          if (e.key === 'ArrowRight') navigateSlide(1);
+          if (e.key === 'ArrowLeft') navigateSlide(-1);
+        } else if (e.key === 'Escape' && !document.getElementById('situation-modal').classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      updateStats();
+      renderGroupFilters();
+      setStatusFilter('all');
+      renderScreening();
+      renderFiveAn();
+      renderPosterAndDocs();
+      populateQuizSelects();
+      switchQuizMode('quiz');
+      startQuiz();
+      switchTab('library');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
